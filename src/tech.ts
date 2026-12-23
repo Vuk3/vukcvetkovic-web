@@ -3,36 +3,45 @@
  *
  * Official paths come from simple-icons (CC0), imported rather than pasted: the
  * NestJS mark alone is 6KB of path data, and the package is a devDependency
- * that Vite tree-shakes at build, so only the eight marks used here ship. No
+ * that Vite tree-shakes at build, so only the marks used here ship. No
  * image files are involved, which is the point - a mark that takes
  * `currentColor` works in both themes and costs no extra request.
  *
- * Three entries have no free mark. Amazon and Microsoft both had theirs removed
- * from simple-icons over trademark, and SQL is a standard rather than a product,
- * so those use lucide outlines instead, quoted here as path data so every icon
- * renders through the same component.
+ * The `stroked` entries have no free mark. Amazon and Microsoft had theirs
+ * removed from simple-icons over trademark, SQL is a standard rather than a
+ * product, and the rest never had one, so they use lucide outlines instead,
+ * quoted here as path data so every icon renders through the same component.
  *
  * `TechName` is the union of the keys, and src/site.ts types its skill lists
  * against it, so listing a technology with no mark is a type error.
  */
 import {
   siAstro,
+  siCloudflareworkers,
   siDocker,
   siDotnet,
   siExpo,
   siExpress,
   siFastapi,
+  siHtml5,
+  siInstagram,
   siMongodb,
   siNestjs,
   siNodedotjs,
   siNumpy,
+  siOnnx,
   siOpencv,
+  siPaddle,
   siPytorch,
   siPython,
   siReact,
+  siResend,
   siRoboflow,
+  siTiktok,
   siUltralytics,
+  siVite,
   siWireshark,
+  siYoutube,
 } from 'simple-icons';
 
 interface TechIcon {
@@ -75,6 +84,15 @@ const lucideActivity =
   'M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2';
 const lucideChartPie =
   'M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1zM21.21 15.89A10 10 0 1 1 8 2.83';
+/* audio-lines.ts, database-zap.ts, hard-drive.ts and boxes.ts, the ellipse
+ * of the database written as path data as above. */
+const lucideAudioLines = 'M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3';
+const lucideDatabaseZap =
+  'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 5V19A9 3 0 0 0 15 21.84M21 5V8M21 12L18 17H22L19 22M3 12A9 3 0 0 0 14.59 14.87';
+const lucideHardDrive =
+  'M10 16h.01M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM21.946 12.013H2.054M6 16h.01';
+const lucideBoxes =
+  'M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42ZM7 16.5l-4.74-2.85M7 16.5l5-3M7 16.5v5.17M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3ZM17 16.5l-5-3M17 16.5l4.74-2.85M17 16.5v5.17M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8ZM12 8 7.26 5.15M12 8l4.74-2.85M12 13.5V8';
 
 export const techIcons = {
   NestJS: { path: siNestjs.path, hex: `#${siNestjs.hex}` },
@@ -145,6 +163,32 @@ export const techIcons = {
    */
   'React Native': { path: siReact.path, hex: '#087ea4', darkHex: `#${siReact.hex}` },
   Expo: { path: siExpo.path, hex: `#${siExpo.hex}`, darkHex: '#e8e8e8' },
+
+  /*
+   * BounceReel's. Canvas borrows the HTML5 mark, the standard it is an element
+   * of, the way ASP.NET Core borrows .NET's. D1, R2 and Durable Objects are
+   * Cloudflare's with no mark of their own, so they take outlines in the
+   * Workers' orange, one family the way the Microsoft ones are. Web Audio is
+   * a browser API with no brand, so it sits at the text tone.
+   *
+   * Paddle's yellow is 1.4:1 on white, so on paper it is taken down to a dark
+   * gold and keeps the brand's own on the dark ground. Vite's violet, YouTube's
+   * red and Instagram's pink hold on both. Resend and TikTok are plain black
+   * and take the near-white Express does.
+   */
+  Vite: { path: siVite.path, hex: `#${siVite.hex}` },
+  Canvas: { path: siHtml5.path, hex: `#${siHtml5.hex}` },
+  'Web Audio': { path: lucideAudioLines, stroked: true },
+  'ONNX Runtime': { path: siOnnx.path, hex: `#${siOnnx.hex}`, darkHex: '#6aa5ff' },
+  'Cloudflare Workers': { path: siCloudflareworkers.path, hex: `#${siCloudflareworkers.hex}` },
+  D1: { path: lucideDatabaseZap, stroked: true, hex: `#${siCloudflareworkers.hex}` },
+  R2: { path: lucideHardDrive, stroked: true, hex: `#${siCloudflareworkers.hex}` },
+  'Durable Objects': { path: lucideBoxes, stroked: true, hex: `#${siCloudflareworkers.hex}` },
+  Paddle: { path: siPaddle.path, hex: '#9a7b00', darkHex: `#${siPaddle.hex}` },
+  Resend: { path: siResend.path, hex: `#${siResend.hex}`, darkHex: '#e8e8e8' },
+  YouTube: { path: siYoutube.path, hex: `#${siYoutube.hex}` },
+  Instagram: { path: siInstagram.path, hex: `#${siInstagram.hex}` },
+  TikTok: { path: siTiktok.path, hex: `#${siTiktok.hex}`, darkHex: '#e8e8e8' },
 } satisfies Record<string, TechIcon>;
 
 export type TechName = keyof typeof techIcons;

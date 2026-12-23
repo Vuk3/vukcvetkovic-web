@@ -6,7 +6,8 @@
  * - the same flow its page opens on, every node named in the reader's language
  * with its real marks - beside its year and context, its name, what it is,
  * what it does and the one measured result it leads with. Each is in its own
- * hue (`hue` in site.ts), so the four read as four products of one studio.
+ * hue (`hue` in site.ts), so the five read as five products of one studio. A
+ * project that makes videos shows those instead (ReelStage.astro).
  *
  * On a desktop the deck stacks as it is read: each card sticks under the
  * header as it arrives and the next slides up over it while it steps back.
@@ -24,6 +25,7 @@ import type { Lang } from '../i18n/types';
 import { getDict, localizePath } from '../i18n/utils';
 import { site, type Project } from '../site';
 import FlowMini from './FlowMini.astro';
+import ReelStage from './ReelStage.astro';
 import Section, { type SectionTone } from './Section.astro';
 import TechIcon from './TechIcon.astro';
 import '../styles/project.css';
@@ -76,6 +78,18 @@ const outcomeOf = (project: Project) => {
   const number = new Intl.NumberFormat(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   return { figure: number.format(value) + unit, label: words.replace('{from}', number.format(from) + unit) };
 };
+
+/**
+ * A card's row of figures, where its project has one (`figures` in
+ * src/site.ts), each with its word. Two lists by position, so a length that
+ * differs throws rather than leaving a figure nameless.
+ */
+const figuresOf = (project: Project) => {
+  if (!project.figures) return undefined;
+  const words = (dict.projects.figures as Partial<Record<string, string[]>>)[project.id] ?? [];
+  if (words.length !== project.figures.length) throw new Error(`${project.id}: figures and projects.figures.${project.id} differ in length.`);
+  return project.figures.map((figure, i) => ({ figure, label: words[i] }));
+};
 ---
 
 <Section id="projects" label={dict.projects.label} tone={tone} class="theater">
@@ -92,8 +106,8 @@ const outcomeOf = (project: Project) => {
     links are lifted above it with `above`. `--i` is the card's place in the
     deck, which sets where it sticks.
 
-    The first card's drawing runs its request from load, and the others run theirs
-    when the card is picked up.
+    A card's videos play as it comes into view. A drawing runs its request when
+    its card is picked up, or from load on the first card of the deck.
   */}
   <ol class="deck">
     {
@@ -102,11 +116,16 @@ const outcomeOf = (project: Project) => {
         const page = localizePath(`/projects/${project.slug}/`, lang);
         const links = outboundLinks(project);
         const outcome = outcomeOf(project);
+        const figures = figuresOf(project);
 
         return (
           <li class="card card-hover surface case reveal-item" data-hue={project.hue} style={`--i:${index}`}>
             <div class="case-pic">
-              <FlowMini lang={lang} project={project} loop={index === 0 ? 'always' : 'hover'} class="case-flow" />
+              {project.reels ? (
+                <ReelStage reels={project.reels} class="case-flow" />
+              ) : (
+                <FlowMini lang={lang} project={project} loop={index === 0 ? 'always' : 'hover'} class="case-flow" />
+              )}
 
               {project.tech.length > 0 && (
                 <ul class="case-tags" aria-label={dict.projects.detail.stack}>
@@ -143,6 +162,17 @@ const outcomeOf = (project: Project) => {
                   <span class="case-outcome-figure">{outcome.figure}</span>
                   <span class="case-outcome-label">{outcome.label}</span>
                 </p>
+              )}
+
+              {figures && (
+                <dl class="case-figures">
+                  {figures.map((item) => (
+                    <div>
+                      <dt class="case-outcome-label">{item.label}</dt>
+                      <dd class="case-outcome-figure">{item.figure}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
 
               <p class="case-more">

@@ -165,6 +165,36 @@
   }
 
   /*
+   * A row of figures in the same voice, for a project with several numbers and
+   * nothing to compare them with. Each stands on its own trace, the figure
+   * first and its word under it, though the word is the `<dt>` and so first in
+   * the markup. As wide as what they say, spread over the column.
+   */
+  .case-figures {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+    width: 100%;
+    margin-top: 1.75rem;
+  }
+
+  .case-figures > div {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    border-left: 2px solid var(--site-accent);
+    padding-left: 0.9rem;
+  }
+
+  .case-figures .case-outcome-figure {
+    font-size: clamp(1.625rem, 2.3vw, 2.125rem);
+    white-space: nowrap;
+  }
+
+  /*
    * "Read the write-up", and the outbound links when a project has them, at
    * the foot of the words. The write-up is a span, not a link: the whole card
    * is already the link, and a second one to the same page would be announced
@@ -206,6 +236,126 @@
     background-size:
       100% 2px,
       100% 1px;
+  }
+
+  /* ---- The videos on a card (ReelStage.astro) ----------------------------- */
+
+  /*
+   * Three phones on the ink, in the place of a project's drawing. The light
+   * behind them is the project's hue, brightest behind the middle one, and
+   * the page's own value of it rather than the ink's: `--site-accent` is
+   * paled for text in here, and as a light it came out grey. Every
+   * size is a share of the stage's own width, so the picture is one picture
+   * from a phone's card to the deck's, and capped where a tablet's card is a
+   * whole row wide and would stand 650px tall.
+   *
+   * `.reels.panel` for the reason at the top of this file: `.panel` sets the
+   * same element's ground.
+   */
+  .reels.panel {
+    container: reels / inline-size;
+    display: grid;
+    align-content: center;
+    overflow: hidden;
+    border-radius: var(--site-radius-inner);
+    background-image:
+      radial-gradient(
+        62% 78% at 50% 50%,
+        color-mix(in oklab, var(--paper-accent) 82%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        circle,
+        color-mix(in oklab, var(--site-fg) 13%, transparent) 1px,
+        transparent 1.5px
+      );
+    background-position: center;
+    background-size:
+      auto,
+      1rem 1rem;
+  }
+
+  .reels-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: min(5cqi, 2.25rem);
+  }
+
+  /*
+   * A phone: a bezel a step above the ink it stands on, its corner growing
+   * with it, and the video filling the screen. 9:16 on the screen itself, so
+   * the shape is held before a poster has arrived.
+   */
+  .phone {
+    display: block;
+    overflow: hidden;
+    border: var(--bezel, 0.375rem) solid var(--site-panel-inset);
+    border-radius: var(--corner, 1.75rem);
+    background-color: var(--site-panel-inset);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, #fff 16%, transparent),
+      0 1.5rem 3rem -1rem rgb(0 0 0 / 0.65);
+  }
+
+  .phone > video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: calc(var(--corner, 1.75rem) - var(--bezel, 0.375rem));
+    object-fit: cover;
+    background-color: var(--site-panel-bg);
+  }
+
+  /*
+   * The hand: the outer two a size smaller, turned away and tucked behind the
+   * middle one. 30 + 36 + 30 less two overlaps of 2 is 92 of the stage's 100,
+   * and the turn takes most of the rest.
+   */
+  .reels-row > .phone {
+    --bezel: max(3px, 0.9cqi);
+    --corner: min(4.4cqi, 1.75rem);
+
+    flex: none;
+    width: min(29cqi, 13rem);
+    transition:
+      rotate 500ms var(--site-ease-out),
+      translate 500ms var(--site-ease-out);
+  }
+
+  .reels-row > .phone:first-child {
+    margin-right: -2cqi;
+    rotate: -5deg;
+  }
+
+  .reels-row > .phone:last-child {
+    margin-left: -2cqi;
+    rotate: 5deg;
+  }
+
+  .reels-row > .phone:nth-child(2) {
+    z-index: 1;
+    width: min(35cqi, 15.5rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .card-hover:hover .phone:first-child,
+    .card-hover:has(.stretch:focus-visible) .phone:first-child {
+      rotate: -8deg;
+      translate: -1cqi 0;
+    }
+
+    .card-hover:hover .phone:last-child,
+    .card-hover:has(.stretch:focus-visible) .phone:last-child {
+      rotate: 8deg;
+      translate: 1cqi 0;
+    }
+
+    .card-hover:hover .phone:nth-child(2),
+    .card-hover:has(.stretch:focus-visible) .phone:nth-child(2) {
+      translate: 0 -0.8cqi;
+    }
   }
 
   /* The project's technologies as tags with their marks, a row that fills. */
@@ -336,7 +486,7 @@
 
   /*
    * On the index each case has the page's width to itself, and they alternate
-   * which side the drawing is on, so four in a column read as a sequence of
+   * which side the drawing is on, so five in a column read as a sequence of
    * spreads rather than one card repeated. The drawing comes in from its own
    * side as the card arrives (see the foot of this file).
    */
@@ -488,6 +638,109 @@
     height: auto;
     border-radius: var(--site-radius-inner);
     background-color: var(--site-inset);
+  }
+
+  /* ---- The videos a project makes, on its page ---------------------------- */
+
+  /*
+   * Three across from 40rem. On a phone, a row to swipe with each tile four
+   * fifths of the screen, so the edge of the next one says there is a next
+   * one. `scroll-padding` is nothing because the row starts at the shell's own
+   * edge, and the padding under it is room for the scrollbar.
+   */
+  .reel-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: var(--site-gap);
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x mandatory;
+  }
+
+  .reel-list > * {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 40rem) {
+    .reel-list {
+      grid-auto-columns: minmax(0, 1fr);
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+  }
+
+  .card.reel,
+  .card.shot {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(0.4rem, 0.9vw, 0.75rem);
+  }
+
+  .reel-stage.panel {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--site-radius-inner);
+    background-image: radial-gradient(
+      85% 62% at 50% 50%,
+      color-mix(in oklab, var(--paper-accent) 80%, transparent),
+      transparent
+    );
+    padding: clamp(1rem, 2.4vw, 2rem) 1rem;
+  }
+
+  .reel-stage > .phone {
+    --corner: clamp(1.25rem, 2.6vw, 2rem);
+
+    width: min(100%, 17.75rem);
+  }
+
+  /* Which of a phone's two videos is there: the one that plays by itself, or
+     the one that waits, for a reader who asked for less motion. */
+  .phone > video.phone-still {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phone > video.phone-live {
+      display: none;
+    }
+
+    .phone > video.phone-still {
+      display: block;
+    }
+  }
+
+  .reel-text,
+  .shot-text {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem clamp(0.5rem, 1vw, 0.9rem) 0.75rem;
+  }
+
+  /* ---- Pictures of the product ------------------------------------------- */
+
+  .shot-list {
+    display: grid;
+    gap: var(--site-gap);
+  }
+
+  @media (min-width: 40rem) {
+    .shot-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* A hairline round the picture, since a page of the product can be as white
+     as the tile it is set on. */
+  .shot-pic {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--site-radius-inner);
+    outline: 1px solid var(--site-hairline);
+    outline-offset: -1px;
   }
 
   /* ---- Rows of tiles sized by their text --------------------------------- */

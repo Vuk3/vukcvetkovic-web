@@ -25,6 +25,7 @@ rather than rendering a gap.
 | which project a degree's thesis was | `thesis` on the degree in `education` in [src/site.ts](../src/site.ts), left out while it has none, with the thesis's label as `education.degrees.<id>.thesis` in every dictionary, there on every degree so the dictionary keeps one shape |
 | a project's measured result on its card | `outcome` on the project in [src/site.ts](../src/site.ts) (the figure, what it is compared with, the digits and a unit), with its words as `projects.outcomes.<id>` in every dictionary, `{from}` where the compared figure goes |
 | a project's demo clip | `demo` on the project in [src/site.ts](../src/site.ts): the clip's URL on media.vukcvetkovic.com, its poster imported from src/assets, and the clip's width and height. The section's name is `projects.detail.demo` in every dictionary. Hosting: [routing-and-deploy.md §5](./routing-and-deploy.md#5-cloudflare-and-what-actually-ships) |
+| the figures, the videos or the product's pages a project shows | `figures`, `reels` and `screens` on the project in [src/site.ts](../src/site.ts), with their words as `projects.figures.<id>` and as `reels` and `screens` under the project in every dictionary, in the same order - §5.2 |
 | a project, its stack, its results table | `projects` in [src/site.ts](../src/site.ts) + `projects.items` in every dictionary - §5 |
 | **add or remove a language** | five places, every one checked by the compiler - §6 |
 | how a locale prefix is put onto a path | `localizePath` in [src/i18n/utils.ts](../src/i18n/utils.ts) - and read [routing-and-deploy.md](./routing-and-deploy.md) first, it is coupled to `build.format` |
@@ -95,7 +96,7 @@ truth for the shape**: a key that is missing, misspelled, or the wrong kind of v
 
 ⚠️ **Array lengths are not part of that contract.** A locale may carry two paragraphs
 where English carries three, or four service items where English has four titles, and
-nothing errors - the page simply renders fewer. All 48 array paths currently match across
+nothing errors - the page simply renders fewer. All 78 array paths currently match across
 the four locales, and there is no check that keeps them matching. If you add a bullet in
 English, add it in three other files or the page quietly gets shorter in three languages.
 
@@ -146,24 +147,27 @@ Three things about the registry are not obvious from reading it:
   tree-shakes it, so only the marks actually referenced reach the bundle. No image file is
   involved, which is the point: a path taking `currentColor` works in both themes and costs
   no request.
-- **Nine of the 28 entries have no free brand mark** and use a lucide outline quoted as
+- **Thirteen of the 41 entries have no free brand mark** and use a lucide outline quoted as
   path data instead. Amazon and Microsoft had theirs removed from simple-icons over
   trademark, SQL is a standard rather than a product, and Tkinter, Pyshark and Matplotlib
-  simply have none. The four Microsoft ones all take the .NET violet, which keeps them a
-  family, and every outline takes a glyph none of the others use. `stroked: true` is what
+  simply have none, and neither do Web Audio, D1, R2 and Durable Objects. The four Microsoft
+  ones all take the .NET violet and Cloudflare's three the Workers' orange, which keeps each
+  a family, and every outline takes a glyph none of the others use. `stroked: true` is what
   switches [TechIcon.astro](../src/components/TechIcon.astro) from a fill to a stroke.
 - **`darkHex` exists because a brand colour that carries on paper can close up on the
-  dark ground** - 21 of the 28 entries need one. `hex` is the light-mode colour and
-  `darkHex` the substitute. Four entries have **no `hex` at all** and so sit at the text
-  tone: `SQL`, `Tkinter`, `Pyshark` and `Matplotlib` have no published colour to borrow,
-  and a guessed one would be the only invented value in the file.
+  dark ground** - 24 of the 41 entries need one. `hex` is the light-mode colour and
+  `darkHex` the substitute. Five entries have **no `hex` at all** and so sit at the text
+  tone: `SQL`, `Tkinter`, `Pyshark`, `Matplotlib` and `Web Audio` have no published colour
+  to borrow, and a guessed one would be the only invented value in the file. Paddle is the
+  one the other way round: its yellow is 1.4:1 on white, so `hex` is a dark gold and
+  `darkHex` is the brand's own.
   [TechIcon.astro](../src/components/TechIcon.astro) emits them as one
   `--brand: light-dark(<hex>, <darkHex>)` custom property. Where `light-dark()` is
   unsupported the property is invalid at computed-value time and the icon inherits the text
   colour, which is the correct fallback rather than a broken one.
 
 `getTechIcon(name)` exists only to widen the return type. Indexing `techIcons` directly
-gives each value's own narrow type, so `.hex` would not exist on the four uncoloured
+gives each value's own narrow type, so `.hex` would not exist on the five uncoloured
 entries. Call the function.
 
 ### Adding a technology
@@ -187,19 +191,22 @@ A project is one entry in [src/site.ts](../src/site.ts) plus its copy in four di
 No layout changes: the homepage deck, the index and the detail page are all frames that
 take whatever is in the array.
 
-**In [src/site.ts](../src/site.ts)**, append to `projects`:
+**In [src/site.ts](../src/site.ts)**, add to `projects`. The array is the order they are shown
+in everywhere, and BounceReel, the one that is a product with users, stays first:
 
 | Field | Notes |
 |---|---|
 | `id` | the key under `projects.items` in the dictionaries. Must exist there first, or it is a type error (§3) |
 | `slug` | last path segment under `/projects/`. Drives `getStaticPaths` in all four project routes |
 | `year` | shown on the project's card and as the figure in its page's title block |
-| `hue` | `cobalt`, `violet`, `teal` or `green` - the colour its card and its page are drawn in (`[data-hue]` in global.css). Four projects use the four, and a fifth repeats one or adds a hue to `ProjectHue` and `--hue-*`, a light and a dark value each |
+| `hue` | `cobalt`, `berry`, `amber`, `green` or `cyan` - the colour its card and its page are drawn in (`[data-hue]` in global.css). Five projects use the five, and a sixth repeats one or adds a hue to `ProjectHue`, `--hue-*` (a light and a dark value) and `[data-hue]`, and to `readHues` in [src/og/cards.ts](../src/og/cards.ts) |
 | `tech` | the short identifying list, as tags under the drawing on the project's card |
 | `stack` | the full list, grouped by **service** rather than category. Only the detail page shows it. A group's optional `source` is that service's own repository, for a project split across several, and puts a link on its tile |
 | `flowShape` | `roundTrip` or `pipeline` - the topology of the request diagram, see below |
 | `flowTech` | which technologies each node of the request diagram runs on: `{ entry, core, branches, exit }`, each a list of `TechName`. An empty list is a real answer - the node runs on nothing and shows no marks. ⚠️ The diagram **throws at build** if `branches` has a different length from the dictionary's `flow.branches`, or if a name is not in this project's `stack` |
 | `results` | optional. Omit it and the results section does not render |
+| `product` | optional. `true` for a product with users of its own, which changes the icon beside its context |
+| `figures`, `reels`, `screens` | optional, see §5.2 |
 | `links` | `{}` hides both links. Filling either `live` or `source` makes that one appear. A project whose stack groups carry `source` links each of those services by name instead of one Source, so it leaves `links.source` empty |
 
 **In each of the four dictionaries**, add the matching entry under `projects.items`.
@@ -209,8 +216,8 @@ nothing to say.** `Dict` is derived from `en.ts`, so a second project with a dif
 shape turns every access on the detail page into a union and breaks the component that
 renders both. Use an empty array, not a missing key.
 [ProjectDetail.astro](../src/components/ProjectDetail.astro) checks `.length > 0` on
-`overview`, `steps`, `features`, `dataset`, `results` and `takeaway` and skips the section,
-so an empty array renders nothing and costs nothing.
+`overview`, `steps`, `features`, `dataset`, `results`, `takeaway`, `reels` and `screens` and
+skips the section, so an empty array renders nothing and costs nothing.
 
 Two shapes are not free-form:
 
@@ -282,6 +289,30 @@ becomes `68,91` outside English. `null` in `values` prints as `-`.
 
 `copy.metaTitle` and `copy.metaDescription` are passed to `Base` by the route, not by the
 component, in all four project routes.
+
+### 5.2 A project shown rather than drawn
+
+Three optional fields are for a project that has something to look at. BounceReel is the one
+that fills them. Each keeps its files or figures in [src/site.ts](../src/site.ts) and its
+words in the dictionaries, joined **by position**, and a different length on the two sides
+throws at build.
+
+| Field | In site.ts | In every dictionary |
+|---|---|---|
+| `figures` | three figures as they print, the same in every language | `projects.figures.<id>`, the word under each |
+| `reels` | videos the project makes: `slug`, `name`, `loop` (the card's), `clip` (the page's) and `poster` | `reels` under the project, one line each |
+| `screens` | pages of the product, 1600x1000 each and an even number of them, since they are set two to a row | `screens` under the project, a `title` and a `body` each |
+
+`reels` also decides the project's picture: its card and its share card show the videos in
+three phones where another project has its request drawn. The request stays on the page, so
+`flow`, `flowShape` and `flowTech` are filled in either way.
+
+- ⚠️ **A reel's `slug` is its poster's file name** under `src/assets/<project slug>/`. The
+  share card reads the file by that path, outside Astro's image pipeline.
+- The clips are on R2: sizes and encode settings are in
+  [routing-and-deploy.md §5](./routing-and-deploy.md#video-lives-on-r2-not-in-the-repo).
+- `projects.index.intro` speaks for every project, so it has to stay true of one that shows
+  screenshots and one that has none.
 
 ---
 
@@ -392,11 +423,14 @@ anybody as protection - see
 - a project whose `flowTech.branches` has a different length from its dictionary
   `flow.branches`, or whose `flowTech` names a technology missing from its own `stack` -
   [ArchitectureDiagram.astro](../src/components/ArchitectureDiagram.astro) checks both
+- a project's `reels` or `screens` with a different length from its dictionary's -
+  [ProjectDetail.astro](../src/components/ProjectDetail.astro)
 - `services` in site.ts with a different length from the dictionary's `services.items`, or
   a proof naming a project or a role that is not there - [Services.astro](../src/components/Services.astro)
 - a degree whose `thesis` names no project - [Experience.astro](../src/components/Experience.astro).
   A degree with no `thesis` at all builds, and its tile is its head alone
-- a project with an `outcome` and no `projects.outcomes.<id>` in the page's dictionary -
+- a project with an `outcome` and no `projects.outcomes.<id>` in the page's dictionary, or
+  with `figures` and a `projects.figures.<id>` of another length -
   [Projects.astro](../src/components/Projects.astro) and
   [ProjectIndex.astro](../src/components/ProjectIndex.astro)
 
@@ -420,6 +454,9 @@ anybody as protection - see
 
 ## Changelog
 
+- 2026-12-23 - BounceReel joins as the first project. A project can carry `figures`, `reels`,
+  `screens` and `product` (§5.2), `ProjectHue` gains `cyan`, and the registry goes from 28
+  technologies to 41.
 - 2026-10-30 - a degree's `thesis` is optional and a degree can be `current`, for the PhD, whose
   dictionary entry carries a `thesis` label all the same.
 - 2026-10-08 - every project links to its source. Encryptix and Network Traffic Analyzer are

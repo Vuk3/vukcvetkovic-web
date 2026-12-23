@@ -6,7 +6,7 @@
  * its own colour, its line under it, and its address along the foot - with
  * the thing itself on the right, drawn rather than described: a game's board
  * mid-play, a project's request as its page draws it, the seven boards or the
- * four projects for the indexes.
+ * projects for the indexes.
  *
  * Every word is the page's own, from the dictionaries, so a card says what
  * the page it opens says, in its language, and every block of text is
@@ -85,7 +85,7 @@ function readHues(root: string): Record<ProjectHue, Hues> {
     if (!fill || !text) throw new Error(`share cards: --hue-${name} needs a light and a dark value in global.css`);
     return { text, fill };
   };
-  return { cobalt: hue('cobalt'), berry: hue('berry'), amber: hue('amber'), green: hue('green') };
+  return { cobalt: hue('cobalt'), berry: hue('berry'), amber: hue('amber'), green: hue('green'), cyan: hue('cyan') };
 }
 
 /** Lines already broken, one box each so satori cannot break them again. */
@@ -463,7 +463,47 @@ function flow(type: Type, lang: Lang, project: Project, hues: Hues, room: number
   return h('div', { display: 'flex', flexDirection: 'column', alignItems: 'center', width: W }, parts);
 }
 
-function projectCard(type: Type, mark: string, lang: Lang, project: Project, hues: Hues): Node {
+/**
+ * The videos a project makes, in place of its request: three phones as its
+ * card on the site has them (ReelStage.astro), the middle one in front, each
+ * showing its video's first frame. Read from src/assets by the reel's slug,
+ * because a card is drawn outside Astro's image pipeline, and a poster that
+ * is not there throws with its path.
+ */
+function phones(root: string, project: Project, hues: Hues): Node {
+  const [left, middle, right] = (project.reels ?? []).map(
+    (reel) => `data:image/jpeg;base64,${readFileSync(join(root, 'src/assets', project.slug, `${reel.slug}.jpg`)).toString('base64')}`,
+  );
+  const bezel = 7;
+  const phone = (src: string, width: number, x: number, turn: number): Node => {
+    const height = Math.round((width * 16) / 9);
+    return h(
+      'div',
+      {
+        position: 'absolute',
+        left: x,
+        top: (INNER - height) / 2 - bezel,
+        display: 'flex',
+        padding: bezel,
+        borderRadius: 34,
+        backgroundColor: EDGE,
+        border: `1px solid ${alpha(hues.text, 0.45)}`,
+        boxShadow: `0 18px 44px rgba(0,0,0,0.55)`,
+        ...(turn ? { transform: `rotate(${turn}deg)` } : {}),
+      },
+      img(src, width, height, { borderRadius: 27 }),
+    );
+  };
+  const side = 182;
+  const front = 246;
+  return h('div', { display: 'flex', position: 'relative', width: FLOW, height: INNER }, [
+    phone(left, side, 14, -5),
+    phone(right, side, FLOW - side - 2 * bezel - 16, 5),
+    phone(middle, front, (FLOW - front) / 2 - bezel - 1, 0),
+  ]);
+}
+
+function projectCard(root: string, type: Type, mark: string, lang: Lang, project: Project, hues: Hues): Node {
   const dict = getDict(lang);
   const copy = dict.projects.items[project.id];
 
@@ -532,7 +572,7 @@ function projectCard(type: Type, mark: string, lang: Lang, project: Project, hue
   const resultLeft = Boolean(withResult && withResult.body.size >= 26 && withResult.title.size >= alone.title.size * 0.7);
   const under = left && !resultLeft ? result(FLOW) : undefined;
 
-  const drawing = flow(type, lang, project, hues, under ? INNER - under.height - 28 : INNER);
+  const drawing = project.reels ? phones(root, project, hues) : flow(type, lang, project, hues, under ? INNER - under.height - 28 : INNER);
   return frame(type, mark, {
     lang,
     path: `/projects/${project.slug}/`,
@@ -547,9 +587,8 @@ function projectCard(type: Type, mark: string, lang: Lang, project: Project, hue
 }
 
 /**
- * The four projects as rows: each one's hue down its edge, its year and
- * title, and its line, at the largest scale four of them fit the card's
- * height.
+ * The projects as rows: each one's hue down its edge, its year and title,
+ * and its line, at the largest scale all of them fit the card's height.
  */
 function projectsIndexCard(type: Type, mark: string, lang: Lang, hues: Record<ProjectHue, Hues>): Node {
   const dict = getDict(lang);
@@ -558,7 +597,7 @@ function projectsIndexCard(type: Type, mark: string, lang: Lang, hues: Record<Pr
 
   const plan = (s: number) => {
     const r = (v: number) => Math.round(v * s * 2) / 2;
-    const size = { year: r(20), title: r(28), line: r(21), padY: r(16), padX: r(20), gap: r(13) };
+    const size = { year: r(20), title: r(28), line: r(21), padY: r(11), padX: r(20), gap: r(10) };
     const text = width - 2 * size.padX - 2 - 4 - 18;
     const rows = site.projects.map((project) => {
       const copy = dict.projects.items[project.id];
@@ -571,7 +610,7 @@ function projectsIndexCard(type: Type, mark: string, lang: Lang, hues: Record<Pr
     const height = rows.reduce((sum, row) => sum + row.height, 0) + (rows.length - 1) * size.gap;
     return { size, rows, height };
   };
-  const scales = [1.3, 1.22, 1.15, 1.08, 1, 0.93, 0.86];
+  const scales = [1.3, 1.22, 1.15, 1.08, 1, 0.93, 0.86, 0.8];
   const p = scales.map(plan).find((candidate) => candidate.height <= INNER) ?? plan(scales[scales.length - 1]);
 
   const rows = p.rows.map(({ project, title, tagline }) => {
@@ -636,7 +675,7 @@ export function allCards(root: string, type: Type, langs: readonly Lang[]): Card
     { path: ogImagePath(lang, 'projects'), draw: () => projectsIndexCard(type, mark, lang, hues) },
     ...site.projects.map((project) => ({
       path: ogImagePath(lang, 'projects', project.slug),
-      draw: () => projectCard(type, mark, lang, project, hues[project.hue]),
+      draw: () => projectCard(root, type, mark, lang, project, hues[project.hue]),
     })),
   ]);
 }

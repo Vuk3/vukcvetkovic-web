@@ -119,6 +119,9 @@ const fr: Dict = {
       objectDetection: "mAP@0.5 pour YOLOv8m, contre {from} pour ML.NET",
       encryptix: "150 fichiers en parallèle, contre {from} avant",
     },
+    figures: {
+      bounceReel: ["jeux", "par vidéo, à la seconde près", "en 1080×1920"],
+    },
     back: "Projets",
 
     index: {
@@ -127,12 +130,14 @@ const fr: Dict = {
         "Les projets de Vuk Cvetković, ingénieur logiciel à Niš : ce que fait chaque système, comment il est construit, et ce qui en est ressorti.",
       heading: "Projets",
       intro:
-        "Des travaux que je peux détailler entièrement, avec l’architecture et les résultats plutôt qu’une capture d’écran. Chacun a sa propre page.",
+        "Des travaux que je peux détailler entièrement : ce qu’ils font, comment ils sont construits et ce qui en est ressorti. Chacun a sa propre page.",
     },
 
     detail: {
       year: "Année",
       demo: "Démo",
+      reels: "Ce qu’il produit",
+      screens: "Le produit en images",
       context: "Cadre",
       domain: "Domaine",
       flow: "Le parcours d’une requête",
@@ -165,9 +170,130 @@ const fr: Dict = {
       charts: "Graphiques",
       mobile: "Application mobile",
       api: "API",
+      studio: "Studio",
+      billing: "Paiements et e-mails",
+      publishing: "Publication",
     },
 
     items: {
+      bounceReel: {
+        title: "BounceReel",
+        tagline: "Vous choisissez un jeu, vous appuyez sur Record, et le navigateur vous rend une vidéo verticale terminée.",
+        description:
+          "Un site où les créateurs fabriquent des vidéos de jeux pour YouTube Shorts, TikTok et Instagram Reels. Le navigateur joue toute la partie à l’avance pour qu’elle se termine à la durée choisie, la dessine en 1080×1920 à 60 images par seconde, ajoute le son et un narrateur, puis enregistre un MP4. Derrière, il y a les comptes, une bibliothèque de vidéos, les abonnements et une administration, le tout sur Cloudflare. J’ai tout construit moi-même, de l’idée jusqu’au paiement.",
+        metaTitle: "BounceReel - Vuk Cvetković",
+        metaDescription:
+          "Un produit en ligne de Vuk Cvetković : un site qui fabrique dans le navigateur des vidéos de jeux pour Shorts, TikTok et Reels, avec comptes, abonnements et bibliothèque sur Cloudflare.",
+        context: "Mon propre produit, en ligne sur bouncereel.com",
+        domain: "Vidéos de jeux pour Shorts, TikTok et Reels",
+
+        flow: {
+          entry: "Un duel tiré au dé",
+          entryLabel: "",
+          core: "La partie, jouée à l’avance",
+          branches: [
+            { title: "Image", badge: "1080×1920, 60 fps" },
+            { title: "Son", badge: "Créé à partir de chaque choc" },
+            { title: "Narrateur", badge: "Kokoro, dans le navigateur" },
+          ],
+          exit: "Un MP4 terminé",
+          exitLabel: "",
+          exitNote: "Ses réglages vont dans la bibliothèque",
+        },
+
+        overview: [
+          "BounceReel fabrique de courtes vidéos de jeux qui se jouent tout seuls : deux balles qui percent des couches de nombres toujours plus grands, des drapeaux qui se coupent leurs fils dans une arène ronde, un match de football dont le but ne tient jamais en place. Vous choisissez un jeu, vous lancez le dé, vous réglez la durée et le son, et vous appuyez sur Record.",
+          "Il n’y a rien à installer et aucune vidéo n’est calculée sur un serveur. Le navigateur joue la partie, l’enregistre et sauvegarde le fichier. Le serveur s’occupe de tout le reste : les comptes, les formules, les paiements, la bibliothèque et l’administration.",
+        ],
+
+        steps: [
+          {
+            title: "Le dé tire un duel",
+            body: "Tout le hasard vient d’une seule graine : les positions de départ, les angles, le vainqueur. La même graine rejoue toujours la même partie, jusqu’au dernier rebond, et l’aperçu est donc exactement ce qui sera enregistré.",
+          },
+          {
+            title: "La partie s’ajuste à la vidéo",
+            body: "Avant de dessiner quoi que ce soit, le studio joue toute la partie en mémoire. Dans une course de balles, il mesure quand chacune atteint la ligne, ajuste leurs vitesses et mesure à nouveau, jusqu’à ce que la course remplisse la durée choisie et se termine aussi serrée que demandé, de la photo-finish à dix secondes d’écart.",
+          },
+          {
+            title: "Le narrateur reçoit son texte",
+            body: "Le vainqueur est déjà connu, le narrateur peut donc présenter les deux camps et annoncer le gagnant au bon moment. La voix est Kokoro, un modèle gratuit qui tourne dans le navigateur lui-même, sur la carte graphique quand il y en a une.",
+          },
+          {
+            title: "Image et son enregistrés ensemble",
+            body: "Le canvas dessine 60 images par seconde, le son naît des chocs de la partie, et les deux vont directement dans un seul MP4. Si l’image ou le son se bloque pendant l’enregistrement, le studio abandonne la prise et la refait tout seul.",
+          },
+          {
+            title: "La bibliothèque garde la recette",
+            body: "Le fichier va au créateur, et le serveur retient de quoi il est fait : la graine, le jeu, le style et le résultat. Cela suffit pour rouvrir la vidéo dans le studio, la refaire ou la modifier.",
+          },
+        ],
+
+        features: [
+          {
+            title: "Trois jeux",
+            body: "Ball Race avec 15 suites de nombres, Arena Clash avec 199 drapeaux et Goal Rush avec 157 clubs et 453 joueurs. Chaque lancer de dé donne un nouveau duel.",
+          },
+          {
+            title: "La durée demandée",
+            body: "De 20 à 90 secondes, avec un seul curseur. La partie est calculée pour se terminer à ce moment-là, et la dernière image se fond dans la première, si bien que la vidéo tourne en boucle sans coupure.",
+          },
+          {
+            title: "Formules et paiements",
+            body: "Quatre formules, dont une gratuite, au mois ou à l’année. Les paiements passent par Paddle, dont les événements signés ouvrent, modifient et terminent un abonnement.",
+          },
+          {
+            title: "Une bibliothèque par compte",
+            body: "Chaque enregistrement avec son résultat et ses liens vers YouTube, TikTok et Instagram, avec une recherche, des filtres et un retour vers le studio.",
+          },
+          {
+            title: "Une administration",
+            body: "Utilisateurs, formules, abonnements et messages, avec un journal de qui a changé quoi. Un message du support apparaît aussitôt sur chaque page que le client a ouverte.",
+          },
+          {
+            title: "Publication programmée",
+            body: "Les vidéos des chaînes de BounceReel partent toutes seules, aux heures réglées dans l’administration : vers YouTube Shorts, Instagram Reels et TikTok.",
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          "Tout repose sur une décision : la partie est jouée avant d’être montrée. C’est pour cela que la vidéo finit à l’heure, que le narrateur connaît le vainqueur, que le ralenti commence juste avant l’arrivée, et que quelques réglages suffisent pour refaire la même vidéo.",
+          "BounceReel est un produit entier fait par une seule personne. J’ai imaginé les jeux et le site, écrit le studio, l’API et l’administration, mis en place les paiements, et j’anime ses chaînes avec les vidéos qu’il produit.",
+        ],
+
+        reels: [
+          "Deux balles percent des couches de nombres toujours plus grands. La première à percer la dernière gagne.",
+          "Chaque drapeau tient à des fils et coupe ceux des autres. Le dernier en jeu gagne.",
+          "Quatre-vingt-dix minutes, deux camps et un but qui tourne sans arrêt autour du terrain.",
+        ],
+        screens: [
+          {
+            title: "La page d’accueil",
+            body: "Les trois jeux se jouent en direct dans l’en-tête, dessinés par le même code que les vidéos.",
+          },
+          {
+            title: "Une page par jeu",
+            body: "Les règles, des vidéos enregistrées et les chiffres de chaque jeu.",
+          },
+          {
+            title: "La bibliothèque",
+            body: "Chaque enregistrement avec son résultat et les endroits où il a été publié.",
+          },
+          {
+            title: "Les formules",
+            body: "Une gratuite et trois payantes, au mois ou à l’année.",
+          },
+        ],
+      },
+
       objectDetection: {
         title: "Système comparatif de détection d’objets",
         tagline:
@@ -276,6 +402,9 @@ const fr: Dict = {
           "Le résultat dépendait plus des données que du choix du framework. Reprendre les annotations des mêmes 2 911 images a fait progresser les deux modèles plus que l’écart entre les deux écosystèmes ne pénalisait ML.NET, et ce n’est pas la conclusion que je pensais écrire.",
           "Côté ingénierie, les enseignements sont plus pratiques. Python m’a laissé de la place pour expérimenter et m’a fourni les éléments d’évaluation sans effort, .NET m’a donné un modèle qui s’intègre à un service ASP.NET Core sans couche intermédiaire, et c’est uniquement grâce à la réponse standardisée qu’un seul frontend peut les traiter comme interchangeables.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       encryptix: {
@@ -374,6 +503,9 @@ const fr: Dict = {
           "Le projet avait pour but d’implémenter deux des trois chiffrements plutôt que de les appeler. Ce sont des algorithmes courts où presque chaque ligne compte : le sens d’une rotation, l’endroit où est stockée la longueur d’origine, et le fait que XXTEA exige que son arithmétique déborde au lieu de lever une erreur. Les empreintes identiques prouvent que tout est juste, octet par octet.",
           "L’autre volet du projet, c’est la séparation client-serveur. La cryptographie s’exécute dans le service et non dans le processus qui affiche la fenêtre, et les trois algorithmes sont disponibles pour tout autre programme capable d’appeler ce service.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       networkTrafficAnalyzer: {
@@ -469,6 +601,9 @@ const fr: Dict = {
           "L’application fonctionne sur n’importe quelle capture grâce à la discipline qu’impose le format. Un paquet ne garantit rien sur les champs qu’il contient : chaque lecture est donc protégée par une vérification, et un champ absent est un résultat normal, pas un échec. Écrire les douze extracteurs un par un rend cela explicite, et c’est pourquoi une capture de deux paquets et une de deux mille passent par le même code, sans aucun cas particulier.",
           "Comme la capture n’est lue qu’une fois, tout le reste est immédiat. Chaque filtre, chaque recomptage et chaque graphique redessiné partent de la liste déjà en mémoire : changer une date ou une adresse IP affiche aussitôt une nouvelle vue de la même capture, sans relire le fichier.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       easyBreathe: {
@@ -563,6 +698,9 @@ const fr: Dict = {
           "La principale leçon : des données ouvertes ne sont pas forcément des données exploitables. Cinq endpoints qui se référencent par identifiants, une échelle nationale et aucun moyen de poser une question géographique : toute la valeur est dans la copie et les jointures. Décider quoi copier, à quelle fréquence, et comment rendre une double copie sans effet, c’est là qu’était le vrai travail d’ingénierie.",
           "L’autre leçon, c’est que l’information doit arriver sans qu’on la demande. Une personne allergique n’ouvre pas une application pour vérifier : elle veut être prévenue, dans un rayon et à un intervalle réglés une fois pour toutes. Grâce aux notifications push sur un backend planifié, un jeu de données public devient une alerte qui prévient la personne concernée le jour où cela compte.",
         ],
+
+        reels: [],
+        screens: [],
       },
     },
   },

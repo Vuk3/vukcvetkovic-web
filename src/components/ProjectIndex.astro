@@ -19,6 +19,7 @@ import type { Lang } from '../i18n/types';
 import { getDict, localizePath } from '../i18n/utils';
 import { site, type Project } from '../site';
 import FlowMini from './FlowMini.astro';
+import ReelStage from './ReelStage.astro';
 import TechIcon from './TechIcon.astro';
 import '../styles/project.css';
 
@@ -71,6 +72,18 @@ const outcomeOf = (project: Project) => {
   return { figure: number.format(value) + unit, label: words.replace('{from}', number.format(from) + unit) };
 };
 
+/**
+ * A card's row of figures, where its project has one (`figures` in
+ * src/site.ts), each with its word. Two lists by position, so a length that
+ * differs throws rather than leaving a figure nameless.
+ */
+const figuresOf = (project: Project) => {
+  if (!project.figures) return undefined;
+  const words = (dict.projects.figures as Partial<Record<string, string[]>>)[project.id] ?? [];
+  if (words.length !== project.figures.length) throw new Error(`${project.id}: figures and projects.figures.${project.id} differ in length.`);
+  return project.figures.map((figure, i) => ({ figure, label: words[i] }));
+};
+
 const page = (slug: string) => localizePath(`/projects/${slug}/`, lang);
 ---
 
@@ -99,6 +112,7 @@ const page = (slug: string) => localizePath(`/projects/${slug}/`, lang);
           const copy = dict.projects.items[project.id];
           const links = outboundLinks(project);
           const outcome = outcomeOf(project);
+          const figures = figuresOf(project);
 
           return (
             <li
@@ -107,7 +121,11 @@ const page = (slug: string) => localizePath(`/projects/${slug}/`, lang);
               style={i === 0 ? '--enter-delay:260ms' : undefined}
             >
               <div class="case-pic">
-                <FlowMini lang={lang} project={project} loop={i === 0 ? 'always' : 'hover'} class="case-flow" />
+                {project.reels ? (
+                  <ReelStage reels={project.reels} class="case-flow" />
+                ) : (
+                  <FlowMini lang={lang} project={project} loop={i === 0 ? 'always' : 'hover'} class="case-flow" />
+                )}
 
                 {project.tech.length > 0 && (
                   <ul class="case-tags" aria-label={dict.projects.detail.stack}>
@@ -144,6 +162,17 @@ const page = (slug: string) => localizePath(`/projects/${slug}/`, lang);
                     <span class="case-outcome-figure">{outcome.figure}</span>
                     <span class="case-outcome-label">{outcome.label}</span>
                   </p>
+                )}
+
+                {figures && (
+                  <dl class="case-figures">
+                    {figures.map((item) => (
+                      <div>
+                        <dt class="case-outcome-label">{item.label}</dt>
+                        <dd class="case-outcome-figure">{item.figure}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 )}
 
                 <p class="case-more">

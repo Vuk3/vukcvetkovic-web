@@ -14,8 +14,8 @@
  * its height. The rules are src/styles/project.css; the request diagram
  * brings its own (src/styles/flow.css).
  */
-import { ArrowLeft, CalendarDays, CodeXml, Globe, GraduationCap, Target } from '@lucide/astro';
-import { getImage } from 'astro:assets';
+import { ArrowLeft, CalendarDays, CodeXml, Globe, GraduationCap, Rocket, Target } from '@lucide/astro';
+import { getImage, Image } from 'astro:assets';
 import type { Lang } from '../i18n/types';
 import { getDict, localizePath } from '../i18n/utils';
 import type { Project, ResultFormat } from '../site';
@@ -45,6 +45,35 @@ const projectsPath = localizePath('/projects/', lang);
 const demoPoster = project.demo
   ? await getImage({ src: project.demo.poster, width: 2400, format: 'webp' })
   : undefined;
+
+/*
+ * The videos the project makes and the pictures of its pages, each with its
+ * words from the dictionary by position. A list with one more or one fewer
+ * than the other would put a line under the wrong picture, or none, so it
+ * throws here instead.
+ */
+const paired = (what: 'reels' | 'screens') => {
+  const files = project[what]?.length ?? 0;
+  if (files !== copy[what].length) {
+    throw new Error(`${project.id}: ${files} ${what} in site.ts, ${copy[what].length} in the ${lang} dictionary.`);
+  }
+};
+paired('reels');
+paired('screens');
+
+/* 540px is the poster's own width, and a phone here is 272px at its widest. */
+const reelLines: string[] = copy.reels;
+const reels = await Promise.all(
+  (project.reels ?? []).map(async (reel, i) => ({
+    name: reel.name,
+    line: reelLines[i],
+    src: reel.clip,
+    poster: (await getImage({ src: reel.poster, width: 540, format: 'webp' })).src,
+  })),
+);
+
+const screenCopy: { title: string; body: string }[] = copy.screens;
+const screens = (project.screens ?? []).map((image, i) => ({ image, ...screenCopy[i] }));
 
 /*
  * The copy uses a spaced hyphen as its dash, and French sets a space before
@@ -89,10 +118,14 @@ const services = project.stack.flatMap((group) =>
       ]
     : [],
 );
+/* The live address is the button, because it says where it goes, and it is the
+   one filled button of the row: a product is there to be opened. */
+const live = project.links.live;
+const host = live && new URL(live).host;
 const links = [
-  { href: project.links.live, label: dict.projects.liveLabel, Icon: Globe },
+  { href: live, label: host, name: `${dict.projects.liveLabel}: ${host}`, Icon: Globe },
   ...(services.length > 0 ? services : [{ href: project.links.source, label: dict.projects.sourceLabel, Icon: CodeXml }]),
-].filter((link): link is { href: string; label: string; name?: string; Icon: typeof Globe } => Boolean(link.href));
+].filter((link): link is { href: string; label: string; name: string; Icon: typeof Globe } => Boolean(link.href));
 
 /*
  * ---- Tiles sized to what they hold ----------------------------------------
@@ -382,7 +415,7 @@ const grouped = results ? new Set(copy.results.rows).size < copy.results.rows.le
 const tableLabel = `${copy.title} - ${labels.results}`;
 
 const meta = [
-  { label: labels.context, value: copy.context, Icon: GraduationCap },
+  { label: labels.context, value: copy.context, Icon: project.product ? Rocket : GraduationCap },
   { label: labels.domain, value: copy.domain, Icon: Target },
 ];
 ---
@@ -454,7 +487,13 @@ const meta = [
           <ul class="proj-links enter" style="--enter-delay:360ms">
             {links.map((link) => (
               <li>
-                <a href={link.href} target="_blank" rel="noopener" class="cta-ghost" aria-label={link.name}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  class={link.href === live ? 'cta' : 'cta-ghost'}
+                  aria-label={link.name}
+                >
                   <link.Icon class="size-[1rem] shrink-0" aria-hidden="true" />
                   {link.label}
                 </a>
@@ -465,6 +504,69 @@ const meta = [
       }
     </div>
   </header>
+
+  {/*
+    The videos the project makes, playing, before anything is said about how:
+    they are what it is for. A tile each, the phone on the ink with the hue
+    behind it, then the game's name and its rule. Whole videos with their
+    controls, so a reader can stop one, seek it or open it full screen, and
+    no script: see ReelStage.astro for what starts them and what holds them
+    back. On a phone they are a row to swipe, the way videos like these are
+    met, and the reveal is on the row because a tile inside a scroller would
+    take its timeline from the scroller and never run.
+  */}
+  {
+    reels.length > 0 && (
+      <Section id="reels" label={labels.reels}>
+        <ul class="reel-list reveal">
+          {reels.map((reel) => (
+            <li class="card reel">
+              <div class="reel-stage panel">
+                <div class="phone">
+                  {/* The same video twice, one shown: `autoplay` cannot be
+                      conditional, so a reader who asked for less motion gets
+                      the one that waits for them (`.phone-still`). The hidden
+                      one of the two never fetches the clip. */}
+                  <video
+                    class="phone-live"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    controls
+                    poster={reel.poster}
+                    width="540"
+                    height="960"
+                    aria-label={`${copy.title} - ${reel.name}`}
+                    {...{ loading: 'lazy' }}
+                  >
+                    <source src={reel.src} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+                  </video>
+                  <video
+                    class="phone-still"
+                    muted
+                    playsinline
+                    controls
+                    preload="none"
+                    poster={reel.poster}
+                    width="540"
+                    height="960"
+                    aria-label={`${copy.title} - ${reel.name}`}
+                  >
+                    <source src={reel.src} type="video/mp4" />
+                  </video>
+                </div>
+              </div>
+              <div class="reel-text">
+                <h3 class="proj-trait-title">{reel.name}</h3>
+                <p class="proj-text">{keep(reel.line)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
 
   {/*
     The diagram runs its own reveal, in the order the request does, so it does
@@ -478,11 +580,10 @@ const meta = [
 
   {/*
     The project running, straight after the diagram of how a request goes
-    through it: the diagram names what the recording shows side by side, and
-    every project page opens on the same two things. Controls, no autoplay and
-    `preload="none"`,
+    through it: the diagram names what the recording shows side by side.
+    Controls, no autoplay and `preload="none"`,
     so a reader pays for the poster and nothing else until they press play -
-    the clip is 46 MB. `playsinline` keeps it in the page on an iPhone rather
+    the thesis's clip is 46 MB. `playsinline` keeps it in the page on an iPhone rather
     than going full screen, and it is muted because it has no sound, which is
     also what lets a phone start it without asking.
   */}
@@ -527,6 +628,35 @@ const meta = [
             </div>
           )}
         </div>
+      </Section>
+    )
+  }
+
+  {/*
+    The product's pages as pictures, two to a row, each with its name and what
+    it is under it. Lazy, and sized for the half of the shell each one takes.
+  */}
+  {
+    screens.length > 0 && (
+      <Section id="screens" label={labels.screens} tone="band">
+        <ul class="shot-list">
+          {screens.map((screen) => (
+            <li class="card shot reveal-item">
+              <Image
+                src={screen.image}
+                alt={`${copy.title} - ${screen.title}`}
+                widths={[480, 800, 1200, 1600]}
+                sizes="(min-width: 80rem) 616px, (min-width: 40rem) 47vw, 92vw"
+                loading="lazy"
+                class="shot-pic"
+              />
+              <div class="shot-text">
+                <h3 class="proj-trait-title">{screen.title}</h3>
+                <p class="proj-text">{keep(screen.body)}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </Section>
     )
   }

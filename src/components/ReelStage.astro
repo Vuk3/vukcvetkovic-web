@@ -1,0 +1,67 @@
+---
+/**
+ * A project's own videos, playing in three phones on its card.
+ *
+ * What BounceReel's card shows where another project's shows its request
+ * (FlowMini.astro): the product makes videos, so the videos are the picture.
+ * The request is still drawn, on the project's page. The three stand as a
+ * hand of cards on the ink with the project's hue lit behind them, the middle
+ * one in front, and they fan out when the card is picked up.
+ *
+ *   reels   `reels` of the project, from src/site.ts
+ *   class   placed on the root, for the card to size it
+ *
+ * ⚠️ It is `aria-hidden` whole and takes no pointer: the card's title is the
+ * link and its text is what a screen reader should hear. The same videos are
+ * on the project's page with their names, their rules and their controls.
+ *
+ * No script plays them. `autoplay` with `muted` and `playsinline` is what
+ * every browser starts without asking, and `loading="lazy"` keeps a browser
+ * that knows it from fetching a clip, or its poster, before the card is near.
+ * The clip's `media` is what respects a reader who asked for less motion:
+ * with no source that matches, the poster stands. `loading` goes in through a
+ * spread because Astro's types do not have it on a video yet.
+ */
+import { getImage } from 'astro:assets';
+import type { Reel } from '../site';
+
+interface Props {
+  reels: Reel[];
+  class?: string;
+}
+
+const { reels, class: className } = Astro.props;
+
+/* 480px is the middle phone, 240 at its widest, on a 2x screen. */
+const phones = await Promise.all(
+  reels.map(async (reel) => ({
+    src: reel.loop,
+    poster: (await getImage({ src: reel.poster, width: 480, format: 'webp' })).src,
+  })),
+);
+---
+
+<div class:list={['reels panel', className]} aria-hidden="true">
+  <div class="reels-row">
+    {
+      phones.map((phone) => (
+        <span class="phone">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            disablepictureinpicture
+            tabindex="-1"
+            poster={phone.poster}
+            width="360"
+            height="640"
+            {...{ loading: 'lazy' }}
+          >
+            <source src={phone.src} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
+          </video>
+        </span>
+      ))
+    }
+  </div>
+</div>

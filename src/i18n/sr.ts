@@ -115,6 +115,9 @@ const sr: Dict = {
       objectDetection: "mAP@0.5 za YOLOv8m, naspram {from} za ML.NET",
       encryptix: "150 fajlova paralelno, umesto {from}",
     },
+    figures: {
+      bounceReel: ["igre", "po videu, tačno u sekundu", "u 1080×1920"],
+    },
     back: "Projekti",
 
     index: {
@@ -123,12 +126,14 @@ const sr: Dict = {
         "Projekti koje je napravio Vuk Cvetković, software engineer iz Niša: šta svaki sistem radi, kako je napravljen i kakvi su rezultati.",
       heading: "Projekti",
       intro:
-        "Projekti o kojima mogu da pišem detaljno, sa arhitekturom i rezultatima, a ne samo sa snimkom ekrana. Svaki ima svoju stranicu.",
+        "Projekti o kojima mogu da pišem detaljno: šta rade, kako su napravljeni i šta je iz njih izašlo. Svaki ima svoju stranicu.",
     },
 
     detail: {
       year: "Godina",
       demo: "Demo",
+      reels: "Šta pravi",
+      screens: "Kako izgleda",
       context: "Kontekst",
       domain: "Domen",
       flow: "Kako prolazi jedan zahtev",
@@ -161,9 +166,130 @@ const sr: Dict = {
       charts: "Grafikoni",
       mobile: "Mobilna aplikacija",
       api: "API",
+      studio: "Studio",
+      billing: "Naplata i mejlovi",
+      publishing: "Objavljivanje",
     },
 
     items: {
+      bounceReel: {
+        title: "BounceReel",
+        tagline: "Izaberete igru, pritisnete Record i dobijete gotov vertikalni video, pravo iz pretraživača.",
+        description:
+          "Sajt na kome autori prave kratke snimke igara za YouTube Shorts, TikTok i Instagram Reels. Pretraživač unapred odigra celu igru da bi se završila tačno na zadatoj dužini, crta je u 1080×1920 i 60 frejmova u sekundi, dodaje zvuk i naratora i čuva MP4. Iza toga stoje nalozi, biblioteka snimaka, pretplate i admin panel, sve na Cloudflare-u. Ceo proizvod sam napravio sam, od ideje do naplate.",
+        metaTitle: "BounceReel - Vuk Cvetković",
+        metaDescription:
+          "Proizvod koji je napravio Vuk Cvetković: sajt koji u pretraživaču pravi snimke igara za Shorts, TikTok i Reels, sa nalozima, pretplatama i bibliotekom snimaka na Cloudflare-u.",
+        context: "Moj proizvod, dostupan na bouncereel.com",
+        domain: "Snimci igara za Shorts, TikTok i Reels",
+
+        flow: {
+          entry: "Nasumičan duel",
+          entryLabel: "",
+          core: "Igra, odigrana unapred",
+          branches: [
+            { title: "Slika", badge: "1080×1920, 60 fps" },
+            { title: "Zvuk", badge: "Nastaje od svakog udarca" },
+            { title: "Narator", badge: "Kokoro, u pretraživaču" },
+          ],
+          exit: "Gotov MP4",
+          exitLabel: "",
+          exitNote: "Podešavanja idu u biblioteku",
+        },
+
+        overview: [
+          "BounceReel pravi kratke snimke igara koje se igraju same: dve loptice probijaju slojeve sve većih brojeva, zastave jedna drugoj seku niti u okrugloj areni, a na fudbalskoj utakmici gol nikad ne stoji u mestu. Izaberete igru, bacite kockicu, podesite dužinu i zvuk i pritisnete Record.",
+          "Ništa se ne instalira i nijedan video se ne pravi na serveru. Pretraživač odigra igru, snimi je i sačuva fajl. Server vodi računa o svemu oko toga: nalozi, planovi, naplata, biblioteka i admin panel.",
+        ],
+
+        steps: [
+          {
+            title: "Kockica bira duel",
+            body: "Sve što je nasumično dolazi iz jednog broja, seed-a: početne pozicije, uglovi, ko pobeđuje. Isti seed uvek odigra istu igru, do poslednjeg odskoka, pa je snimak potpuno isti kao ono što vidite u pregledu.",
+          },
+          {
+            title: "Igra se uklapa u dužinu videa",
+            body: "Pre nego što se bilo šta nacrta, studio odigra celu igru u memoriji. U trci loptica izmeri kada svaka stiže na cilj, promeni im brzine i meri ponovo, sve dok trka ne popuni zadatu dužinu i ne završi se onoliko tesno koliko tražite: od foto-finiša do razlike od deset sekundi.",
+          },
+          {
+            title: "Narator dobija tekst",
+            body: "Pobednik se već zna, pa narator može da najavi obe strane i na vreme kaže ko je pobedio. Glas je Kokoro, besplatan model koji radi u samom pretraživaču, na grafičkoj kartici ako je ima.",
+          },
+          {
+            title: "Slika i zvuk se snimaju zajedno",
+            body: "Canvas crta 60 frejmova u sekundi, zvuk nastaje od udaraca u igri, a oba idu pravo u jedan MP4. Ako slika ili zvuk zastanu tokom snimanja, studio odbaci taj pokušaj i sam snimi ponovo.",
+          },
+          {
+            title: "Biblioteka čuva recept",
+            body: "Fajl dobija autor, a server pamti od čega je napravljen: seed, igru, izgled i rezultat. To je dovoljno da se video ponovo otvori u studiju, napravi još jednom ili izmeni.",
+          },
+        ],
+
+        features: [
+          {
+            title: "Tri igre",
+            body: "Ball Race sa 15 nizova brojeva, Arena Clash sa 199 zastava i Goal Rush sa 157 klubova i 453 igrača. Svako bacanje kockice daje novi duel.",
+          },
+          {
+            title: "Dužina koju ste tražili",
+            body: "Od 20 do 90 sekundi, jednim klizačem. Igra se izračuna tako da se završi baš tada, a poslednji trenutak se pretapa u prvi, pa se video vrti u krug bez reza.",
+          },
+          {
+            title: "Planovi i naplata",
+            body: "Četiri plana, jedan besplatan, na mesec ili na godinu. Naplata ide preko Paddle-a, a njegovi potpisani događaji otvaraju, menjaju i gase pretplatu.",
+          },
+          {
+            title: "Biblioteka za svaki nalog",
+            body: "Svaki snimak sa rezultatom i linkovima ka YouTube-u, TikTok-u i Instagramu, uz pretragu, filtere i povratak u studio.",
+          },
+          {
+            title: "Admin panel",
+            body: "Korisnici, planovi, pretplate i poruke, uz evidenciju ko je šta promenio. Poruka podrške se odmah pojavi na svakoj stranici koju korisnik ima otvorenu.",
+          },
+          {
+            title: "Objavljivanje po rasporedu",
+            body: "Snimci za kanale samog BounceReel-a izlaze sami, u vreme zadato u admin panelu: na YouTube Shorts, Instagram Reels i TikTok.",
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          "Sve počiva na jednoj odluci: igra se odigra pre nego što se prikaže. Zato se video završava na vreme, zato narator zna pobednika, zato usporeni snimak kreće tik pred kraj i zato je nekoliko podešavanja dovoljno da se isti video napravi ponovo.",
+          "BounceReel je ceo proizvod jednog čoveka. Osmislio sam igre i sajt, napisao studio, API i admin panel, podesio naplatu, a njegove kanale vodim snimcima koje sam pravi.",
+        ],
+
+        reels: [
+          "Dve loptice probijaju slojeve sve većih brojeva. Pobeđuje ona koja prva probije poslednji.",
+          "Svaka zastava visi o nitima i seče tuđe. Pobeđuje poslednja koja ostane.",
+          "Devedeset minuta, dve strane i jedan gol koji stalno kruži oko terena.",
+        ],
+        screens: [
+          {
+            title: "Početna strana",
+            body: "Sve tri igre se igraju uživo u zaglavlju, a crta ih isti kod koji crta i snimke.",
+          },
+          {
+            title: "Stranica za svaku igru",
+            body: "Pravila, snimljeni primeri i brojevi iza svake igre.",
+          },
+          {
+            title: "Biblioteka snimaka",
+            body: "Svaki snimak sa rezultatom i mestima na kojima je objavljen.",
+          },
+          {
+            title: "Planovi",
+            body: "Jedan besplatan i tri plaćena, na mesec ili na godinu.",
+          },
+        ],
+      },
+
       objectDetection: {
         title: "Uporedni sistem za detekciju objekata",
         tagline: "Ista slika kroz dva ekosistema mašinskog učenja, sa odgovorom u jednom formatu.",
@@ -271,6 +397,9 @@ const sr: Dict = {
           "Na rezultat su više uticali podaci nego izbor frameworka. Ponovno anotiranje istih 2.911 slika popravilo je oba modela više nego što iznosi razlika između dva ekosistema, i to nije zaključak koji sam očekivao.",
           "Sa inženjerske strane, zaključci su praktičniji. Python je dao prostor za eksperimentisanje i sam generisao materijal za evaluaciju, .NET je dao model koji se direktno uklapa u ASP.NET Core servis, a zajednički format odgovora omogućava da jedan frontend radi sa oba modela bez ikakve razlike.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       encryptix: {
@@ -368,6 +497,9 @@ const sr: Dict = {
           "Poenta projekta je bila da dva od tri algoritma napišem sam, a ne da ih pozovem iz biblioteke. To su kratki algoritmi u kojima je skoro svaka linija bitna: u kom smeru ide rotacija, gde se čuva originalna dužina, i to da XXTEA zahteva da se aritmetika pri prekoračenju prelije, a ne da baci grešku. Heševi koji se poklapaju dokazuju da je sve tačno, bajt po bajt.",
           "Druga polovina je podela na klijent i servis. Kriptografija radi u servisu, a ne u procesu koji iscrtava prozor, i ista tri algoritma može da koristi svako ko može da pozove taj servis.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       networkTrafficAnalyzer: {
@@ -462,6 +594,9 @@ const sr: Dict = {
           "Aplikacija radi sa bilo kojim snimkom zato što nijedno polje ne podrazumeva. Paket ne garantuje koja polja nosi, pa je svako čitanje zaštićeno, a polje koje nedostaje je normalan slučaj, ne greška. U dvanaest zasebno napisanih ekstraktora to je svuda eksplicitno, pa snimak sa dva paketa i snimak sa dve hiljade prolaze kroz isti kod, bez ijednog posebnog slučaja.",
           "Zato što se snimak čita samo jednom, sve ostalo radi odmah. Svaki filter, svako prebrojavanje i svaki novi grafikon rade nad listom koja je već u memoriji, pa promena datuma ili IP adrese odmah daje novi prikaz, bez ponovnog čitanja fajla.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       easyBreathe: {
@@ -555,6 +690,9 @@ const sr: Dict = {
           "Glavna lekcija je da otvoreni podaci nisu isto što i upotrebljivi podaci. Pet endpointa koji se povezuju preko id-jeva, podaci za celu zemlju i nikakva mogućnost geografskog upita znače da je sva vrednost u kopiranju i spajanju podataka. Najviše inženjerskog posla je bilo u odlukama šta kopirati, koliko često i kako da dvostruko kopiranje ništa ne pokvari.",
           "Druga lekcija je da odgovor mora da stigne sam. Čovek sa alergijom ne otvara aplikaciju da proveri - želi da bude obavešten, u radijusu i intervalu koje jednom podesi. Push notifikacije i backend koji radi po rasporedu pretvaraju javne podatke u upozorenje koje stigne baš onog dana kada je potrebno.",
         ],
+
+        reels: [],
+        screens: [],
       },
     },
   },

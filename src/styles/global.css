@@ -125,11 +125,12 @@
   /*
    * One hue per project, each the accent of its own card and its own page -
    * the request diagram, the step numbers and the result bars are drawn in
-   * it - so four projects read as four products of one studio rather than one
-   * card four times. Cobalt, berry, amber and green, spread round the wheel
-   * (235, 326, 29 and 134 degrees) so no two read as the same colour: violet
-   * and teal beside cobalt and green were 23 and 50 degrees off and read as a
-   * second blue and a second green. Each 5.3:1 or better as text on white,
+   * it - so five projects read as five products of one studio rather than one
+   * card five times. Cobalt, berry, amber, green and cyan, spread round the
+   * wheel (235, 326, 29, 134 and 192 degrees) so no two read as the same
+   * colour: violet beside cobalt was 23 degrees off and read as a second blue,
+   * and teal beside green, 50 off, as a second green. Cyan sits in the widest
+   * gap that leaves, 58 from green and 43 from cobalt. Each 5.3:1 or better as text on white,
    * and 7.7:1 or better in the dark theme on a tile. Amber is dark enough to
    * read as brown beside the signal's orange, which it must not be taken for.
    */
@@ -137,6 +138,7 @@
   --hue-berry: #b3196f;
   --hue-amber: #a34f00;
   --hue-green: #2b7a3d;
+  --hue-cyan: #00708c;
 
   /* Not a project's: the colour of work shown at a company, one for every
      company, so a service proved by a role reads apart from one proved by a
@@ -238,6 +240,7 @@
   --hue-berry: #ff8ccc;
   --hue-amber: #ffb168;
   --hue-green: #7fd192;
+  --hue-cyan: #6fd6f0;
   --hue-plum: #e09bff;
 }
 
@@ -554,6 +557,12 @@
     --paper-accent: var(--hue-green);
     --site-accent: var(--hue-green);
     --site-panel-accent: color-mix(in oklab, var(--hue-green) 45%, #fff);
+  }
+
+  [data-hue='cyan'] {
+    --paper-accent: var(--hue-cyan);
+    --site-accent: var(--hue-cyan);
+    --site-panel-accent: color-mix(in oklab, var(--hue-cyan) 45%, #fff);
   }
 
   [data-hue='plum'] {

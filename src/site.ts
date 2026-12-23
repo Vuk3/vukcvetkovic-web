@@ -1,6 +1,14 @@
 import type { Dict, Lang } from "./i18n/types";
 import type { TechName } from "./tech";
 import objectDetectionPoster from "./assets/object-detection-demo.jpg";
+import arenaClashPoster from "./assets/bouncereel/arena-clash.jpg";
+import ballRacePoster from "./assets/bouncereel/ball-race.jpg";
+import bounceReelPoster from "./assets/bouncereel/demo.jpg";
+import gameShot from "./assets/bouncereel/game.jpg";
+import goalRushPoster from "./assets/bouncereel/goal-rush.jpg";
+import homeShot from "./assets/bouncereel/home.jpg";
+import libraryShot from "./assets/bouncereel/library.jpg";
+import pricingShot from "./assets/bouncereel/pricing.jpg";
 
 /**
  * Facts, not copy.
@@ -152,11 +160,34 @@ export interface FlowTech {
 /**
  * The colour a project is drawn in: the accent of its card and of its own
  * page, so its request diagram, its step numbers and its result bars are all
- * in it (`[data-hue]` in global.css). Four projects in four hues read as four
- * products of one studio rather than one card four times. Language-neutral,
+ * in it (`[data-hue]` in global.css). Five projects in five hues read as five
+ * products of one studio rather than one card five times. Language-neutral,
  * so it lives here with the rest of what a project is.
  */
-export type ProjectHue = "cobalt" | "berry" | "amber" | "green";
+export type ProjectHue = "cobalt" | "berry" | "amber" | "green" | "cyan";
+
+/**
+ * A video the project itself makes, shown playing in a phone: three of them
+ * are BounceReel's picture on its card, where another project has its request
+ * drawn, and the first thing on its page.
+ *
+ * Both files are 9:16 H.264 with no sound, on the R2 bucket like `demo`
+ * (docs/routing-and-deploy.md §5). `loop` is nine seconds at 360x640 for the
+ * cards, about 320 KB each, and `clip` the whole video at 540x960 for the
+ * page. `poster` is the video's first frame, and all a reader who asked for
+ * less motion sees. The line under each on the page is `reels` in the
+ * dictionaries, in the same order, which ProjectDetail.astro checks at build.
+ */
+export interface Reel {
+  /** The poster's file name under src/assets/<project slug>/, which is how the
+      share card reads it: it is drawn outside Astro's image pipeline. */
+  slug: string;
+  /** The game's name, the same word in every language. */
+  name: string;
+  loop: string;
+  clip: string;
+  poster: ImageMetadata;
+}
 
 /** Exported because the pages hand one to the components that render it. */
 export interface Project {
@@ -184,6 +215,13 @@ export interface Project {
    */
   outcome?: { value: number; from: number; digits: number; unit?: string };
   /**
+   * Three figures a card sets in a row where another has its one measured
+   * result, for a project whose numbers say what it makes rather than what it
+   * improved. Written as they print, the same in every language, with the
+   * word for each as `projects.figures.<id>` in the dictionaries.
+   */
+  figures?: string[];
+  /**
    * A screen recording of the project running, shown as its page's Demo
    * section. `src` is the clip, an H.264 MP4 with no sound, served from the
    * R2 bucket behind media.vukcvetkovic.com rather than from the repo (see
@@ -192,6 +230,17 @@ export interface Project {
    * the frame's shape before anything has loaded.
    */
   demo?: { src: string; poster: ImageMetadata; width: number; height: number };
+  /** Videos the project makes, playing on its card and at the top of its page. */
+  reels?: Reel[];
+  /**
+   * Pages of the product as pictures, 1600x1000 each and an even number of
+   * them, because they are set two to a row. Their titles and lines are
+   * `screens` in the dictionaries, in the same order, checked at build.
+   */
+  screens?: ImageMetadata[];
+  /** A product with users of its own rather than coursework, which is what the
+      icon beside its context says. */
+  product?: boolean;
   /** Omit or leave empty to hide a link. */
   links: { live?: string; source?: string };
 }
@@ -307,12 +356,78 @@ const education: Degree[] = [
  * what the project measures, not what it was built with, so they appear in the
  * results table and in the prose instead of as two more chips in a list.
  *
+ * BounceReel is first because it is the one that is a product: people sign up,
+ * pay for it and use it. Its repository is private, so it has a live address
+ * and no source.
+ *
  * Filling in either URL in `links` is enough for the link to appear - the rows
  * drop the ones with no href. The thesis is four repositories and Easy Breathe
  * two, so their `links.source` stays empty and the `source` on each of their
  * stack groups stands in for it.
  */
 const projects: Project[] = [
+  {
+    id: "bounceReel",
+    slug: "bouncereel",
+    year: "2026",
+    hue: "cyan",
+    product: true,
+    flowShape: "pipeline",
+    /*
+     * One recording. The matchup, the game that is worked out and the file at
+     * the end run on nothing but the project's own code, and what each of the
+     * three things recorded together is made with is the browser's: the
+     * canvas, Web Audio, and the voice model on ONNX Runtime.
+     */
+    flowTech: {
+      entry: [],
+      core: [],
+      branches: [["Canvas"], ["Web Audio"], ["ONNX Runtime"]],
+      exit: [],
+    },
+    tech: ["Cloudflare Workers", "D1", "Canvas", "Web Audio", "Paddle"],
+    stack: [
+      { id: "studio", items: ["Canvas", "Web Audio", "ONNX Runtime", "Vite"] },
+      { id: "api", items: ["Cloudflare Workers", "D1", "R2", "Durable Objects"] },
+      { id: "billing", items: ["Paddle", "Resend"] },
+      { id: "publishing", items: ["YouTube", "Instagram", "TikTok"] },
+    ],
+    reels: [
+      {
+        slug: "ball-race",
+        name: "Ball Race",
+        loop: "https://media.vukcvetkovic.com/bouncereel-ball-race-card.mp4",
+        clip: "https://media.vukcvetkovic.com/bouncereel-ball-race-full.mp4",
+        poster: ballRacePoster,
+      },
+      {
+        slug: "arena-clash",
+        name: "Arena Clash",
+        loop: "https://media.vukcvetkovic.com/bouncereel-arena-clash-card.mp4",
+        clip: "https://media.vukcvetkovic.com/bouncereel-arena-clash-full.mp4",
+        poster: arenaClashPoster,
+      },
+      {
+        slug: "goal-rush",
+        name: "Goal Rush",
+        loop: "https://media.vukcvetkovic.com/bouncereel-goal-rush-card.mp4",
+        clip: "https://media.vukcvetkovic.com/bouncereel-goal-rush-full.mp4",
+        poster: goalRushPoster,
+      },
+    ],
+    /* The games, the shortest and the longest video a plan allows, and the
+       frame rate every one is recorded at. */
+    figures: ["3", "20-90 s", "60 fps"],
+    /* The studio across its three games, from a screen recording at 2x. */
+    demo: {
+      src: "https://media.vukcvetkovic.com/bouncereel-studio.mp4",
+      poster: bounceReelPoster,
+      width: 1720,
+      height: 994,
+    },
+    screens: [homeShot, gameShot, libraryShot, pricingShot],
+    links: { live: "https://bouncereel.com" },
+  },
   {
     id: "objectDetection",
     slug: "object-detection",

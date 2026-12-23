@@ -136,6 +136,11 @@ const en = {
       objectDetection: "mAP@0.5 for YOLOv8m, against {from} for ML.NET",
       encryptix: "150 files in parallel, down from {from}",
     },
+    /** What each of a card's figures counts, `figures` in src/site.ts, in the
+        same order. Read as one line with the figure: "3 games". */
+    figures: {
+      bounceReel: ["games", "a video, to the second", "at 1080×1920"],
+    },
     /** And back out of it. */
     back: "Projects",
 
@@ -145,13 +150,15 @@ const en = {
         "Projects by Vuk Cvetković, software engineer in Niš: what each system does, how it is built, and what came out of it.",
       heading: "Projects",
       intro:
-        "Work I can write about in full, with the architecture and the results rather than a screenshot. Each one gets a page of its own.",
+        "Work I can write about in full: what it does, how it is built and what came out of it. Each one gets a page of its own.",
     },
 
     /** Section headings on a project page. */
     detail: {
       year: "Year",
       demo: "Demo",
+      reels: "What it makes",
+      screens: "Inside the product",
       context: "Context",
       domain: "Domain",
       flow: "How one request runs",
@@ -168,9 +175,9 @@ const en = {
      * The captions in the request diagram, shared by every project.
      *
      * They name what a stage *is* rather than what it holds, which is why they
-     * are written once here instead of four times under `items`: the core
-     * orchestrates on all four projects, the lane runs in parallel on all four,
-     * and the terminal at the end is the output on the three that have one.
+     * are written once here instead of five times under `items`: the core
+     * orchestrates on all five projects, the lane runs in parallel on all five,
+     * and the terminal at the end is the output on the four that have one.
      *
      * Each is set inside the card it belongs to, in the diagram's mono voice -
      * so a node reads as a header and a body rather than as a box with a word
@@ -198,9 +205,136 @@ const en = {
       charts: "Charts",
       mobile: "Mobile app",
       api: "API",
+      studio: "Studio",
+      billing: "Payments and email",
+      publishing: "Publishing",
     },
 
     items: {
+      bounceReel: {
+        title: "BounceReel",
+        tagline: "Pick a game, press Record, and the browser hands you a finished vertical video.",
+        description:
+          "A website where creators make game videos for YouTube Shorts, TikTok and Instagram Reels. The browser works the whole game out in advance so it ends on the chosen length, draws it at 1080×1920 and 60 frames a second, adds the sound and a narrator, and saves an MP4. Behind it are accounts, a video library, subscriptions and an admin area, all on Cloudflare. I built all of it myself, from the idea to the payments.",
+        metaTitle: "BounceReel - Vuk Cvetković",
+        metaDescription:
+          "A live product by Vuk Cvetković: a website that makes game videos for Shorts, TikTok and Reels in the browser, with accounts, subscriptions and a video library on Cloudflare.",
+        context: "My own product, live at bouncereel.com",
+        domain: "Game videos for Shorts, TikTok and Reels",
+
+        flow: {
+          entry: "A matchup from the dice",
+          entryLabel: "",
+          core: "The game, worked out in advance",
+          branches: [
+            { title: "Picture", badge: "1080×1920, 60 fps" },
+            { title: "Sound", badge: "Made from every hit" },
+            { title: "Narrator", badge: "Kokoro, in the browser" },
+          ],
+          exit: "One finished MP4",
+          exitLabel: "",
+          exitNote: "Its settings go into the library",
+        },
+
+        overview: [
+          "BounceReel makes short videos of games that play themselves: two balls breaking through layers of ever bigger numbers, flags cutting each other’s strings in a round arena, a football match with a goal that never stands still. You pick a game, roll the dice, choose the length and the sound, and press Record.",
+          "There is nothing to install and no video is rendered on a server. The browser plays the game, records it and saves the file. The server looks after everything around that: accounts, plans, payments, the library and the admin area.",
+        ],
+
+        steps: [
+          {
+            title: "The dice deals a matchup",
+            body: "Everything random comes from one seed: the starting positions, the angles, who wins. The same seed always plays the same game, down to the last bounce, so what you see in the preview is exactly what gets recorded.",
+          },
+          {
+            title: "The game is fitted to the video",
+            body: "Before anything is drawn, the studio plays the whole game in memory. In a ball race it measures when each ball reaches the line, scales their speeds and measures again, until the race fills the chosen length and ends as close as asked, from a photo finish to a gap of ten seconds.",
+          },
+          {
+            title: "The narrator gets its lines",
+            body: "The winner is already known, so the narrator can introduce both sides and name the winner on time. The voice is Kokoro, a free model that runs in the browser itself, on the graphics card where there is one.",
+          },
+          {
+            title: "Picture and sound are recorded together",
+            body: "The canvas draws 60 frames a second, the sound is made from the hits in the game, and both go straight into one MP4. If the picture or the sound stalls during a recording, the studio drops that take and records it again by itself.",
+          },
+          {
+            title: "The library keeps the recipe",
+            body: "The file goes to the creator, and the server keeps what it was made from: the seed, the game, the look and the result. That is enough to open the video in the studio again and make it once more, or change it.",
+          },
+        ],
+
+        features: [
+          {
+            title: "Three games",
+            body: "Ball Race with 15 number sequences, Arena Clash with 199 flags, and Goal Rush with 157 clubs and 453 players. Every roll of the dice is a new matchup.",
+          },
+          {
+            title: "The length you asked for",
+            body: "From 20 to 90 seconds, set with one slider. The game is worked out to end on it, and the last moment fades into the first, so the video loops without a cut.",
+          },
+          {
+            title: "Plans and payments",
+            body: "Four plans, one of them free, by the month or by the year. Payments run through Paddle, and its signed events open, change and end a subscription.",
+          },
+          {
+            title: "A library for every account",
+            body: "Every recording with its result and its links to YouTube, TikTok and Instagram, with search, filters and a way back into the studio.",
+          },
+          {
+            title: "An admin area",
+            body: "Users, plans, subscriptions and messages, with a log of who changed what. A message from support shows up at once on every page the customer has open.",
+          },
+          {
+            title: "Publishing on a schedule",
+            body: "The videos for BounceReel’s own channels go out by themselves, at the times set in the admin area: to YouTube Shorts, Instagram Reels and TikTok.",
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          "Everything rests on one decision: the game is played before it is shown. That is why the video ends on time, why the narrator knows the winner, why the slow motion starts just before the finish, and why a few settings are enough to make the same video again.",
+          "BounceReel is a whole product by one person. I designed the games and the site, wrote the studio, the API and the admin area, set up the payments, and I run its channels with the videos it makes.",
+        ],
+
+        /*
+         * `reels` and `screens` are the lines under this project's videos and
+         * page pictures, in the order of `reels` and `screens` in src/site.ts,
+         * where the files and the games' names are. ProjectDetail.astro throws
+         * at build if the lengths differ. The other projects have neither.
+         */
+        reels: [
+          "Two balls break through layers of ever bigger numbers. The first one through the last layer wins.",
+          "Every flag hangs on strings and cuts everyone else’s. The last one standing wins.",
+          "Ninety minutes, two sides, and one goal that keeps circling the pitch.",
+        ],
+        screens: [
+          {
+            title: "The home page",
+            body: "All three games play live in the header, drawn by the same code that draws the videos.",
+          },
+          {
+            title: "A page for every game",
+            body: "The rules, recorded videos and the numbers behind each game.",
+          },
+          {
+            title: "The video library",
+            body: "Every recording with its result, and where it has been posted.",
+          },
+          {
+            title: "The plans",
+            body: "One free and three paid, by the month or by the year.",
+          },
+        ],
+      },
+
       objectDetection: {
         title: "Comparative object detection system",
         tagline: "The same image through two machine learning ecosystems, answered in one format.",
@@ -323,6 +457,9 @@ const en = {
           "The outcome sat in the data more than in the choice of framework. Reannotating the same 2,911 images moved both models further than the gap between the two ecosystems set ML.NET back, and that is not the conclusion I expected to be writing up.",
           "The engineering half was more practical. Python gave me room to experiment and produced the evaluation material for free, .NET gave me a model that drops into an ASP.NET Core service with no bridge in between, and the standardized response is the only reason one frontend can treat them as interchangeable.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       encryptix: {
@@ -422,6 +559,9 @@ const en = {
           "Implementing two of the three ciphers rather than calling them is what this project was for. They are short algorithms where almost every line is load-bearing: which direction a rotation goes, where the original length is stored, and the fact that XXTEA needs its arithmetic to wrap on overflow rather than throw. The matching hashes are what prove all of it lands correctly, byte for byte.",
           "The client-server split is the other half of it. The cryptography runs in the service rather than in the process that draws the window, and the same three algorithms are available to anything else that can call it.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       networkTrafficAnalyzer: {
@@ -516,6 +656,9 @@ const en = {
           "The discipline the format forces is what makes this work on any capture you hand it. A packet promises nothing about which fields it holds, so every read is guarded and an absent field is a normal outcome rather than a failure. Writing the twelve extractors out one by one is what keeps that explicit, and it is why a two-packet capture and a two-thousand-packet one go through the same code with no special case.",
           "Reading the capture once is what makes the rest feel immediate. Every filter, every recount and every redrawn chart works from the list already in memory, so changing a date or an IP address returns a new view of the same capture straight away instead of going back to the file.",
         ],
+
+        reels: [],
+        screens: [],
       },
 
       easyBreathe: {
@@ -609,6 +752,9 @@ const en = {
           "The lesson that stuck was that open data is not the same as usable data. With five endpoints that reference each other by id, a national scale, and no way to ask a geographic question, the value is entirely in the mirroring and the joining. Deciding what to copy, how often, and how to make copying it twice harmless is where the engineering actually was.",
           "The other half is that the answer has to arrive without being asked for. Someone with an allergy does not open an app to check - they want to be told, at a radius and an interval they set once. Push notifications on top of a scheduled backend are what turn a public dataset into something that reaches a person on the day it matters.",
         ],
+
+        reels: [],
+        screens: [],
       },
     },
   },
