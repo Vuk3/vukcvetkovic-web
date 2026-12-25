@@ -117,6 +117,11 @@ const sr: Dict = {
     },
     figures: {
       bounceReel: ["igre", "po videu, tačno u sekundu", "u 1080×1920"],
+      gym: ["vežba", "mišićnih grupa", "dodir za seriju"],
+    },
+    reelLabels: {
+      bounceReel: "Šta pravi",
+      gym: "Na telefonu",
     },
     back: "Projekti",
 
@@ -132,7 +137,6 @@ const sr: Dict = {
     detail: {
       year: "Godina",
       demo: "Demo",
-      reels: "Šta pravi",
       screens: "Kako izgleda",
       context: "Kontekst",
       domain: "Domen",
@@ -169,6 +173,9 @@ const sr: Dict = {
       studio: "Studio",
       billing: "Naplata i mejlovi",
       publishing: "Objavljivanje",
+      app: "Aplikacija",
+      offline: "Bez interneta",
+      figure: "Figura",
     },
 
     items: {
@@ -266,9 +273,18 @@ const sr: Dict = {
         ],
 
         reels: [
-          "Dve loptice probijaju slojeve sve većih brojeva. Pobeđuje ona koja prva probije poslednji.",
-          "Svaka zastava visi o nitima i seče tuđe. Pobeđuje poslednja koja ostane.",
-          "Devedeset minuta, dve strane i jedan gol koji stalno kruži oko terena.",
+          {
+            title: "Ball Race",
+            body: "Dve loptice probijaju slojeve sve većih brojeva. Pobeđuje ona koja prva probije poslednji.",
+          },
+          {
+            title: "Arena Clash",
+            body: "Svaka zastava visi o nitima i seče tuđe. Pobeđuje poslednja koja ostane.",
+          },
+          {
+            title: "Goal Rush",
+            body: "Devedeset minuta, dve strane i jedan gol koji stalno kruži oko terena.",
+          },
         ],
         screens: [
           {
@@ -286,6 +302,133 @@ const sr: Dict = {
           {
             title: "Planovi",
             body: "Jedan besplatan i tri plaćena, na mesec ili na godinu.",
+          },
+        ],
+      },
+
+      gym: {
+        title: "Gym",
+        tagline: "Dnevnik treninga koji sam popuni serije, pokaže koji mišić radi i kaže kada da dodate kilažu.",
+        description:
+          "Aplikacija za trening, napravljena za telefon. Zna koji je dan plana na redu, upiše kilažu i ponavljanja od prošlog puta, meri pauzu i predloži sledeću kilažu. Svaku od 91 vežbe pokazuje anatomska figura u pokretu, sa mišićem koji radi u crvenoj boji. Sve radi i bez interneta, a na server ode čim se veza vrati. Ceo proizvod sam napravio sam: aplikaciju, server i figuru.",
+        metaTitle: "Gym - Vuk Cvetković",
+        metaDescription:
+          "Aplikacija za trening koju je napravio Vuk Cvetković: plan treninga, serija se upisuje jednim dodirom, 91 vežba na anatomskoj figuri, i sve radi bez interneta. React i Cloudflare.",
+        context: "Moj proizvod, dostupan na gym.vukcvetkovic.com",
+        domain: "Trening snage, na telefonu",
+
+        flow: {
+          entry: "Jedan dodir na seriju",
+          entryLabel: "",
+          core: "Aplikacija na telefonu",
+          branches: [
+            { title: "Ekran", badge: "Serija odmah pozeleni" },
+            { title: "Memorija telefona", badge: "Sačuvano i bez signala" },
+            { title: "Tajmer za pauzu", badge: "Kreće sam" },
+          ],
+          exit: "Nalog na serveru",
+          exitLabel: "",
+          exitNote: "Stiže čim ima veze",
+        },
+
+        overview: [
+          "Gym je aplikacija za trening. Plan napišete jednom ili ga uvezete iz fajla, a aplikacija posle toga zna koji je dan na redu, popuni kilažu i ponavljanja za svaku seriju i pokrene pauzu čim seriju štiklirate. Kada sve serije stignu do vrha zadatog opsega, predloži veću kilažu, a odluka je vaša.",
+          "Svaku od 91 vežbe pokazuje anatomska figura u snimku od tri sekunde koji se vrti u krug. Mišić koji radi je crven, a oni koji pomažu su svetlonarandžasti. Nalog se dobija uz pozivnicu, svako ima svoj plan, a sve postoji na engleskom i na srpskom.",
+        ],
+
+        steps: [
+          {
+            title: "Plan kaže šta je na redu",
+            body: "Sledeći trening je uvek sledeći dan plana, šta god kalendar kaže. Ako propustite utorak, taj trening vas čeka u četvrtak. Dan može i da se preskoči, a dodatni trening ne menja redosled.",
+          },
+          {
+            title: "Serije su već popunjene",
+            body: "Kilaža i ponavljanja su od prošlog puta, uz jedno ponavljanje više na prvoj seriji na kojoj ima mesta. Ako serija prođe kako piše, dovoljan je jedan dodir. Kod vežbi sa dugom šipkom piše i koji tegovi idu na svaku stranu.",
+          },
+          {
+            title: "Štiklirana serija se čuva i pokreće pauzu",
+            body: "Serija pozeleni, promena se upiše u bazu na samom telefonu i pauza počne da se odbrojava. Aplikacija pamti trenutak kada se pauza završava, pa je vreme tačno i kada je telefon bio zaključan.",
+          },
+          {
+            title: "Server sve dobije posle",
+            body: "Sekundu i po posle promene aplikacija je šalje serveru. Kada nema veze, čuva je i pokušava ponovo. Tako svaki uređaj na istom nalogu ima isti plan i iste treninge.",
+          },
+          {
+            title: "Izračuna se sledeća kilaža",
+            body: "Na kraju treninga plan preuzme kilaže koje ste podigli. Ako su sve serije stigle do vrha opsega, aplikacija predloži veću kilažu. Ako su ponavljanja dva treninga zaredom ispod opsega, predloži manju. To je uvek samo predlog.",
+          },
+        ],
+
+        features: [
+          {
+            title: "91 nacrtana vežba",
+            body: "Svaki pokret može da se zaustavi i polako pomera prstom. Uz njega idu mišić izbliza i uputstvo, korak po korak.",
+          },
+          {
+            title: "Figura napravljena za aplikaciju",
+            body: "Telo je iz otvorenog anatomskog atlasa Z-Anatomy (CC BY-SA 4.0). Python program mu dodaje kostur sa zglobovima i računa kako se mišići pomeraju kroz 61 položaj, a Blender crta svaku vežbu.",
+          },
+          {
+            title: "Radi i bez signala",
+            body: "Aplikacija, plan i sve figure su na telefonu, pa trening u podrumu bez signala teče kao i svaki drugi. Može da se doda na početni ekran i otvara se kao svaka druga aplikacija.",
+          },
+          {
+            title: "Superseti i drop serije",
+            body: "Superset ide krug po krug, sa jednom pauzom posle svakog kruga. Za drop seriju aplikacija predloži oko petinu manju kilažu i nastavlja se bez pauze.",
+          },
+          {
+            title: "Statistika i telo",
+            body: "Serije po mišiću prikazane na telu, rekordi i procenjen maksimum za jedno ponavljanje, nedeljni prosek težine i dan kada se stiže do cilja.",
+          },
+          {
+            title: "Prijatelji",
+            body: "Prijatelji jedan drugom vide plan, treninge i rekorde, a nikada težinu, mere i beleške. Poruke stižu odmah, a kada je aplikacija zatvorena, kao obaveštenje.",
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          "Sve počiva na jednom pravilu: ništa ne čeka internet. Serija se prvo sačuva na telefonu, a na server ide posle, pa aplikacija odgovara odmah i u teretani u kojoj signal dolazi i odlazi.",
+          "Gym je ceo proizvod jednog čoveka. Osmislio sam ekrane i pravila treninga, napisao aplikaciju i API i napravio program koji crta svaku vežbu. Logiku treninga, naloge i sinhronizaciju pokrivaju automatski testovi.",
+        ],
+
+        reels: [
+          {
+            title: "Trening",
+            body: "Pokrenete dan koji je na redu, štiklirate serije i prihvatite kilažu koju aplikacija predloži.",
+          },
+          {
+            title: "Figura",
+            body: "Zaustavite je ili je pomerajte prstom i vidite koji mišić radi.",
+          },
+          {
+            title: "Napredak",
+            body: "Nedelja prikazana na telu, vežbe iza svakog mišića, težina, koraci i mere.",
+          },
+        ],
+        screens: [
+          {
+            title: "Početna strana",
+            body: "Figura se menja sa vežbom, a stranica postoji na engleskom i na srpskom.",
+          },
+          {
+            title: "Vežba",
+            body: "Pokret, mišići koje pogađa, dani u planu i istorija.",
+          },
+          {
+            title: "Plan",
+            body: "Dani treninga sa vežbama i broj serija nedeljno za svaki mišić.",
+          },
+          {
+            title: "Telo",
+            body: "Težina po nedeljama i put do cilja, koraci i mere.",
           },
         ],
       },

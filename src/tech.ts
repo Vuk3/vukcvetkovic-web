@@ -17,12 +17,14 @@
  */
 import {
   siAstro,
+  siBlender,
   siCloudflareworkers,
   siDocker,
   siDotnet,
   siExpo,
   siExpress,
   siFastapi,
+  siFfmpeg,
   siHtml5,
   siInstagram,
   siMongodb,
@@ -37,6 +39,7 @@ import {
   siReact,
   siResend,
   siRoboflow,
+  siTailwindcss,
   siTiktok,
   siUltralytics,
   siVite,
@@ -93,6 +96,12 @@ const lucideHardDrive =
   'M10 16h.01M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11zM21.946 12.013H2.054M6 16h.01';
 const lucideBoxes =
   'M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42ZM7 16.5l-4.74-2.85M7 16.5l5-3M7 16.5v5.17M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3ZM17 16.5l-5-3M17 16.5l4.74-2.85M17 16.5v5.17M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8ZM12 8 7.26 5.15M12 8l4.74-2.85M12 13.5V8';
+/* database-backup.ts and cloud-off.ts, the ellipse written as path data as
+ * above: a database that is sent on later, and a cloud that is not needed. */
+const lucideDatabaseBackup =
+  'M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0M3 12a9 3 0 0 0 5 2.69M21 9.3V5M3 5v14a9 3 0 0 0 6.47 2.88M12 12v4h4M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16';
+const lucideCloudOff =
+  'M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78M2 2l20 20';
 
 export const techIcons = {
   NestJS: { path: siNestjs.path, hex: `#${siNestjs.hex}` },
@@ -189,6 +198,18 @@ export const techIcons = {
   YouTube: { path: siYoutube.path, hex: `#${siYoutube.hex}` },
   Instagram: { path: siInstagram.path, hex: `#${siInstagram.hex}` },
   TikTok: { path: siTiktok.path, hex: `#${siTiktok.hex}`, darkHex: '#e8e8e8' },
+
+  /*
+   * Gym's. IndexedDB and Service Worker are browser APIs with no brand, so like
+   * Web Audio they take outlines at the text tone. FFmpeg's green is too deep
+   * for the dark ground and is lightened there. Blender's orange and Tailwind's
+   * cyan hold on both.
+   */
+  'Tailwind CSS': { path: siTailwindcss.path, hex: `#${siTailwindcss.hex}` },
+  'Service Worker': { path: lucideCloudOff, stroked: true },
+  IndexedDB: { path: lucideDatabaseBackup, stroked: true },
+  Blender: { path: siBlender.path, hex: `#${siBlender.hex}` },
+  FFmpeg: { path: siFfmpeg.path, hex: `#${siFfmpeg.hex}`, darkHex: '#5cc063' },
 } satisfies Record<string, TechIcon>;
 
 export type TechName = keyof typeof techIcons;

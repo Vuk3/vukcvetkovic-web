@@ -125,12 +125,16 @@
   /*
    * One hue per project, each the accent of its own card and its own page -
    * the request diagram, the step numbers and the result bars are drawn in
-   * it - so five projects read as five products of one studio rather than one
-   * card five times. Cobalt, berry, amber, green and cyan, spread round the
-   * wheel (235, 326, 29, 134 and 192 degrees) so no two read as the same
+   * it - so six projects read as six products of one studio rather than one
+   * card six times. Cobalt, berry, amber, green, cyan and red, spread round the
+   * wheel (235, 326, 29, 134, 192 and 2 degrees) so no two read as the same
    * colour: violet beside cobalt was 23 degrees off and read as a second blue,
    * and teal beside green, 50 off, as a second green. Cyan sits in the widest
-   * gap that leaves, 58 from green and 43 from cobalt. Each 5.3:1 or better as text on white,
+   * gap that leaves, 58 from green and 43 from cobalt. Red is Gym's own, the
+   * colour its figure lights a working muscle in: amber is 27 degrees away and
+   * berry 36, but one is a brown and the other a pink, so by OKLab distance it
+   * is about as far from either (0.10 and 0.12) as green is from cyan (0.13).
+   * Each 5.3:1 or better as text on white,
    * and 7.7:1 or better in the dark theme on a tile. Amber is dark enough to
    * read as brown beside the signal's orange, which it must not be taken for.
    */
@@ -139,6 +143,7 @@
   --hue-amber: #a34f00;
   --hue-green: #2b7a3d;
   --hue-cyan: #00708c;
+  --hue-red: #c8201a;
 
   /* Not a project's: the colour of work shown at a company, one for every
      company, so a service proved by a role reads apart from one proved by a
@@ -241,6 +246,7 @@
   --hue-amber: #ffb168;
   --hue-green: #7fd192;
   --hue-cyan: #6fd6f0;
+  --hue-red: #ff8577;
   --hue-plum: #e09bff;
 }
 
@@ -563,6 +569,12 @@
     --paper-accent: var(--hue-cyan);
     --site-accent: var(--hue-cyan);
     --site-panel-accent: color-mix(in oklab, var(--hue-cyan) 45%, #fff);
+  }
+
+  [data-hue='red'] {
+    --paper-accent: var(--hue-red);
+    --site-accent: var(--hue-red);
+    --site-panel-accent: color-mix(in oklab, var(--hue-red) 45%, #fff);
   }
 
   [data-hue='plum'] {

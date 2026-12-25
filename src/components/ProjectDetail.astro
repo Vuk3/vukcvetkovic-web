@@ -47,7 +47,7 @@ const demoPoster = project.demo
   : undefined;
 
 /*
- * The videos the project makes and the pictures of its pages, each with its
+ * The project's videos and the pictures of its pages, each with its
  * words from the dictionary by position. A list with one more or one fewer
  * than the other would put a line under the wrong picture, or none, so it
  * throws here instead.
@@ -62,15 +62,19 @@ paired('reels');
 paired('screens');
 
 /* 540px is the poster's own width, and a phone here is 272px at its widest. */
-const reelLines: string[] = copy.reels;
+const reelCopy: { title: string; body: string }[] = copy.reels;
 const reels = await Promise.all(
   (project.reels ?? []).map(async (reel, i) => ({
-    name: reel.name,
-    line: reelLines[i],
+    ...reelCopy[i],
     src: reel.clip,
     poster: (await getImage({ src: reel.poster, width: 540, format: 'webp' })).src,
   })),
 );
+
+/* What the videos are differs by project - what it makes, or the app on a
+   phone - so their section is named per project rather than in `detail`. */
+const reelLabel = (dict.projects.reelLabels as Partial<Record<string, string>>)[project.id];
+if (reels.length > 0 && !reelLabel) throw new Error(`${project.id}: reels with no projects.reelLabels.${project.id}.`);
 
 const screenCopy: { title: string; body: string }[] = copy.screens;
 const screens = (project.screens ?? []).map((image, i) => ({ image, ...screenCopy[i] }));
@@ -506,9 +510,9 @@ const meta = [
   </header>
 
   {/*
-    The videos the project makes, playing, before anything is said about how:
-    they are what it is for. A tile each, the phone on the ink with the hue
-    behind it, then the game's name and its rule. Whole videos with their
+    The project's videos, playing, before anything is said about how: they
+    are what it is for. A tile each, the phone on the ink with the hue
+    behind it, then the video's name and its line. Whole videos with their
     controls, so a reader can stop one, seek it or open it full screen, and
     no script: see ReelStage.astro for what starts them and what holds them
     back. On a phone they are a row to swipe, the way videos like these are
@@ -516,8 +520,8 @@ const meta = [
     take its timeline from the scroller and never run.
   */}
   {
-    reels.length > 0 && (
-      <Section id="reels" label={labels.reels}>
+    reelLabel && reels.length > 0 && (
+      <Section id="reels" label={reelLabel}>
         <ul class="reel-list reveal">
           {reels.map((reel) => (
             <li class="card reel">
@@ -537,7 +541,7 @@ const meta = [
                     poster={reel.poster}
                     width="540"
                     height="960"
-                    aria-label={`${copy.title} - ${reel.name}`}
+                    aria-label={`${copy.title} - ${reel.title}`}
                     {...{ loading: 'lazy' }}
                   >
                     <source src={reel.src} type="video/mp4" media="(prefers-reduced-motion: no-preference)" />
@@ -551,15 +555,15 @@ const meta = [
                     poster={reel.poster}
                     width="540"
                     height="960"
-                    aria-label={`${copy.title} - ${reel.name}`}
+                    aria-label={`${copy.title} - ${reel.title}`}
                   >
                     <source src={reel.src} type="video/mp4" />
                   </video>
                 </div>
               </div>
               <div class="reel-text">
-                <h3 class="proj-trait-title">{reel.name}</h3>
-                <p class="proj-text">{keep(reel.line)}</p>
+                <h3 class="proj-trait-title">{reel.title}</h3>
+                <p class="proj-text">{keep(reel.body)}</p>
               </div>
             </li>
           ))}

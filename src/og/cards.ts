@@ -85,7 +85,7 @@ function readHues(root: string): Record<ProjectHue, Hues> {
     if (!fill || !text) throw new Error(`share cards: --hue-${name} needs a light and a dark value in global.css`);
     return { text, fill };
   };
-  return { cobalt: hue('cobalt'), berry: hue('berry'), amber: hue('amber'), green: hue('green'), cyan: hue('cyan') };
+  return { cobalt: hue('cobalt'), berry: hue('berry'), amber: hue('amber'), green: hue('green'), cyan: hue('cyan'), red: hue('red') };
 }
 
 /** Lines already broken, one box each so satori cannot break them again. */
@@ -464,7 +464,7 @@ function flow(type: Type, lang: Lang, project: Project, hues: Hues, room: number
 }
 
 /**
- * The videos a project makes, in place of its request: three phones as its
+ * A project's videos, in place of its request: three phones as its
  * card on the site has them (ReelStage.astro), the middle one in front, each
  * showing its video's first frame. Read from src/assets by the reel's slug,
  * because a card is drawn outside Astro's image pipeline, and a poster that
@@ -588,7 +588,9 @@ function projectCard(root: string, type: Type, mark: string, lang: Lang, project
 
 /**
  * The projects as rows: each one's hue down its edge, its year and title,
- * and its line, at the largest scale all of them fit the card's height.
+ * and its line, at the largest scale all of them fit the card's height. The
+ * padding and the gaps are as tight as six rows of two-line text need: any
+ * looser and the type had to go a size smaller to stay inside the card's pad.
  */
 function projectsIndexCard(type: Type, mark: string, lang: Lang, hues: Record<ProjectHue, Hues>): Node {
   const dict = getDict(lang);
@@ -597,20 +599,20 @@ function projectsIndexCard(type: Type, mark: string, lang: Lang, hues: Record<Pr
 
   const plan = (s: number) => {
     const r = (v: number) => Math.round(v * s * 2) / 2;
-    const size = { year: r(20), title: r(28), line: r(21), padY: r(11), padX: r(20), gap: r(10) };
+    const size = { year: r(20), title: r(28), line: r(21), padY: r(8), padX: r(20), gap: r(8), lead: r(4) };
     const text = width - 2 * size.padX - 2 - 4 - 18;
     const rows = site.projects.map((project) => {
       const copy = dict.projects.items[project.id];
       const yearWidth = type.measure('label', size.year, project.year);
       const title = lines(type, 'tile', size.title, copy.title, text - yearWidth - 14, 0, true);
       const tagline = lines(type, 'text', size.line, copy.tagline, text, 0, true);
-      const height = 2 + 2 * size.padY + Math.max(size.year * 1.2, title.length * size.title * 1.15) + 6 + tagline.length * size.line * 1.3;
+      const height = 2 + 2 * size.padY + Math.max(size.year * 1.2, title.length * size.title * 1.15) + size.lead + tagline.length * size.line * 1.3;
       return { project, title, tagline, height };
     });
     const height = rows.reduce((sum, row) => sum + row.height, 0) + (rows.length - 1) * size.gap;
     return { size, rows, height };
   };
-  const scales = [1.3, 1.22, 1.15, 1.08, 1, 0.93, 0.86, 0.8];
+  const scales = [1.3, 1.22, 1.15, 1.08, 1, 0.93, 0.86, 0.8, 0.76, 0.72];
   const p = scales.map(plan).find((candidate) => candidate.height <= INNER) ?? plan(scales[scales.length - 1]);
 
   const rows = p.rows.map(({ project, title, tagline }) => {
@@ -629,7 +631,7 @@ function projectsIndexCard(type: Type, mark: string, lang: Lang, hues: Record<Pr
       },
       [
         h('div', { width: 4, borderRadius: 2, backgroundColor: hue.text }),
-        h('div', { display: 'flex', flexDirection: 'column', gap: 6 }, [
+        h('div', { display: 'flex', flexDirection: 'column', gap: p.size.lead }, [
           h('div', { display: 'flex', alignItems: 'baseline', gap: 14 }, [
             h('div', { fontFamily: family('label'), fontSize: p.size.year, color: hue.text }, project.year),
             set('tile', p.size.title, title, { lineHeight: 1.15, color: TEXT }),

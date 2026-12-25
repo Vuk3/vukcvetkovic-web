@@ -121,6 +121,11 @@ const fr: Dict = {
     },
     figures: {
       bounceReel: ["jeux", "par vidéo, à la seconde près", "en 1080×1920"],
+      gym: ["exercices", "groupes musculaires", "geste par série"],
+    },
+    reelLabels: {
+      bounceReel: "Ce qu’il produit",
+      gym: "Sur le téléphone",
     },
     back: "Projets",
 
@@ -136,7 +141,6 @@ const fr: Dict = {
     detail: {
       year: "Année",
       demo: "Démo",
-      reels: "Ce qu’il produit",
       screens: "Le produit en images",
       context: "Cadre",
       domain: "Domaine",
@@ -173,6 +177,9 @@ const fr: Dict = {
       studio: "Studio",
       billing: "Paiements et e-mails",
       publishing: "Publication",
+      app: "Application",
+      offline: "Hors ligne",
+      figure: "La figure",
     },
 
     items: {
@@ -270,9 +277,18 @@ const fr: Dict = {
         ],
 
         reels: [
-          "Deux balles percent des couches de nombres toujours plus grands. La première à percer la dernière gagne.",
-          "Chaque drapeau tient à des fils et coupe ceux des autres. Le dernier en jeu gagne.",
-          "Quatre-vingt-dix minutes, deux camps et un but qui tourne sans arrêt autour du terrain.",
+          {
+            title: "Ball Race",
+            body: "Deux balles percent des couches de nombres toujours plus grands. La première à percer la dernière gagne.",
+          },
+          {
+            title: "Arena Clash",
+            body: "Chaque drapeau tient à des fils et coupe ceux des autres. Le dernier en jeu gagne.",
+          },
+          {
+            title: "Goal Rush",
+            body: "Quatre-vingt-dix minutes, deux camps et un but qui tourne sans arrêt autour du terrain.",
+          },
         ],
         screens: [
           {
@@ -290,6 +306,133 @@ const fr: Dict = {
           {
             title: "Les formules",
             body: "Une gratuite et trois payantes, au mois ou à l’année.",
+          },
+        ],
+      },
+
+      gym: {
+        title: "Gym",
+        tagline: "Un carnet d’entraînement qui remplit vos séries, montre quel muscle travaille et vous dit quand ajouter du poids.",
+        description:
+          "Une application d’entraînement faite pour le téléphone. Elle sait quel jour du programme est prévu, reprend le poids et les répétitions de la dernière fois, mesure le repos et propose le poids suivant. Chacun des 91 exercices est montré par une figure anatomique en mouvement, avec le muscle qui travaille en rouge. Tout fonctionne sans connexion et part vers le serveur dès qu’elle revient. J’ai tout construit moi-même : l’application, le serveur et la figure.",
+        metaTitle: "Gym - Vuk Cvetković",
+        metaDescription:
+          "Une application d’entraînement de Vuk Cvetković : un programme, des séries notées d’un seul geste, 91 exercices sur une figure anatomique, et tout fonctionne hors ligne. Avec React et Cloudflare.",
+        context: "Mon propre produit, en ligne sur gym.vukcvetkovic.com",
+        domain: "Musculation, sur le téléphone",
+
+        flow: {
+          entry: "Un geste sur une série",
+          entryLabel: "",
+          core: "L’application sur le téléphone",
+          branches: [
+            { title: "Écran", badge: "La série passe au vert" },
+            { title: "Mémoire du téléphone", badge: "Enregistré même sans réseau" },
+            { title: "Minuteur de repos", badge: "Démarre tout seul" },
+          ],
+          exit: "Le compte sur le serveur",
+          exitLabel: "",
+          exitNote: "Envoyé dès qu’il y a une connexion",
+        },
+
+        overview: [
+          "Gym est une application d’entraînement. Vous écrivez un programme une fois, ou vous l’importez depuis un fichier, et l’application sait ensuite quel jour est prévu, remplit le poids et les répétitions de chaque série et lance le repos dès que vous cochez une série. Quand toutes les séries atteignent le haut de leur fourchette, elle propose plus de poids, et c’est vous qui décidez.",
+          "Chacun des 91 exercices est montré par une figure anatomique dans une boucle de trois secondes, le muscle qui travaille en rouge et ceux qui aident en orange pâle. On entre sur invitation, chacun a son propre programme, et tout existe en anglais et en serbe.",
+        ],
+
+        steps: [
+          {
+            title: "Le programme dit ce qui est prévu",
+            body: "Le prochain entraînement est toujours le jour suivant du programme, quoi que dise le calendrier. Un mardi manqué vous attend le jeudi. Un jour peut aussi être sauté, et un entraînement en plus ne change pas l’ordre.",
+          },
+          {
+            title: "Les séries sont déjà remplies",
+            body: "Le poids et les répétitions viennent de la dernière fois, avec une répétition de plus sur la première série qui a de la marge. Une série qui se passe comme prévu demande un seul geste. Pour la barre longue, l’application dit aussi quels disques mettre de chaque côté.",
+          },
+          {
+            title: "Cocher enregistre la série et lance le repos",
+            body: "La série passe au vert, le changement s’écrit dans une base de données sur le téléphone lui-même et le repos commence. L’application retient le moment où le repos se termine, donc le temps reste juste même si le téléphone était verrouillé.",
+          },
+          {
+            title: "Le serveur le reçoit ensuite",
+            body: "Une seconde et demie après un changement, l’application l’envoie au serveur. Sans connexion, elle le garde et réessaie. Chaque appareil du même compte a ainsi le même programme et les mêmes entraînements.",
+          },
+          {
+            title: "Le poids suivant est calculé",
+            body: "À la fin de l’entraînement, le programme reprend les poids soulevés. Si toutes les séries ont atteint le haut de la fourchette, l’application propose plus de poids. Si les répétitions restent sous la fourchette deux fois de suite, elle en propose moins. Ce n’est toujours qu’une proposition.",
+          },
+        ],
+
+        features: [
+          {
+            title: "91 exercices dessinés",
+            body: "Chaque mouvement peut être arrêté et parcouru lentement avec le pouce. À côté, le muscle vu de près et les consignes, étape par étape.",
+          },
+          {
+            title: "Une figure faite pour l’application",
+            body: "Le corps vient de Z-Anatomy, un atlas anatomique ouvert (CC BY-SA 4.0). Un programme en Python lui donne un squelette articulé, calcule le mouvement des muscles sur 61 positions et dessine chaque exercice dans Blender.",
+          },
+          {
+            title: "Fonctionne sans réseau",
+            body: "L’application, le programme et toutes les figures sont sur le téléphone, et un entraînement au sous-sol se passe comme les autres. Elle s’ajoute à l’écran d’accueil et s’ouvre comme n’importe quelle application.",
+          },
+          {
+            title: "Supersets et séries dégressives",
+            body: "Un superset avance tour par tour, avec un seul repos après chaque tour. Pour une série dégressive, l’application propose environ un cinquième de poids en moins et on continue sans repos.",
+          },
+          {
+            title: "Statistiques et corps",
+            body: "Les séries par muscle montrées sur le corps, les records et le maximum estimé pour une répétition, la moyenne du poids par semaine et le jour où l’objectif sera atteint.",
+          },
+          {
+            title: "Amis",
+            body: "Les amis voient leurs programmes, leurs entraînements et leurs records, mais jamais le poids, les mesures ni les notes. Les messages arrivent aussitôt, et en notification quand l’application est fermée.",
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          "Tout repose sur une règle : rien n’attend le réseau. Une série est d’abord enregistrée sur le téléphone, puis envoyée au serveur, et l’application répond aussitôt, même dans une salle où le réseau va et vient.",
+          "Gym est un produit entier fait par une seule personne. J’ai conçu les écrans et les règles d’entraînement, écrit l’application et l’API, et construit le programme qui dessine chaque exercice. La logique d’entraînement, les comptes et la synchronisation sont couverts par des tests automatiques.",
+        ],
+
+        reels: [
+          {
+            title: "Un entraînement",
+            body: "Lancer le jour prévu, cocher les séries et accepter le poids proposé.",
+          },
+          {
+            title: "La figure",
+            body: "L’arrêter ou la faire bouger avec le pouce, et voir quel muscle travaille.",
+          },
+          {
+            title: "Progrès",
+            body: "La semaine montrée sur le corps, les exercices derrière chaque muscle, le poids, les pas et les mesures.",
+          },
+        ],
+        screens: [
+          {
+            title: "La page d’accueil",
+            body: "La figure change avec l’exercice, et la page existe en anglais et en serbe.",
+          },
+          {
+            title: "Un exercice",
+            body: "Le mouvement, les muscles travaillés, ses jours dans le programme et son historique.",
+          },
+          {
+            title: "Le programme",
+            body: "Les jours d’entraînement avec leurs exercices, et le nombre de séries par semaine pour chaque muscle.",
+          },
+          {
+            title: "Le corps",
+            body: "Le poids par semaine et le chemin vers l’objectif, les pas et les mesures.",
           },
         ],
       },

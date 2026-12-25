@@ -112,15 +112,17 @@ and `.panel` and `.tile-cobalt` re-declare it. `.surface` maps `--site-*` back t
 a white project card on the ink stage, carrying a request diagram with an ink core of its
 own.
 
-**The project hues.** `--hue-cobalt`, `--hue-berry`, `--hue-amber`, `--hue-green` and
-`--hue-cyan`, a light and a dark value each, picked by `hue` on the project in [site.ts](../src/site.ts)
+**The project hues.** `--hue-cobalt`, `--hue-berry`, `--hue-amber`, `--hue-green`,
+`--hue-cyan` and `--hue-red`, a light and a dark value each, picked by `hue` on the project in [site.ts](../src/site.ts)
 and applied by `[data-hue]`, which sets `--paper-accent`, `--site-accent` and a paler
 `--site-panel-accent` - so the card, the request drawn on it and, on the project page,
 every trace, step number and result bar are in the project's colour, and a `.panel` inside
 (a diagram's core) takes it too. Each is 5.3:1 or better as text on white and 7.7:1 or
-better on a dark tile. ⚠️ **They are spread round the wheel** (235, 326, 29, 134 and 192
+better on a dark tile. ⚠️ **They are spread round the wheel** (235, 326, 29, 134, 192 and 2
 degrees): violet and teal, 23 and 50 degrees from cobalt and green, read as a second blue
-and a second green. Cyan sits between the two, 43 from cobalt and 58 from green. Amber is kept dark enough to read as brown beside the signal's orange.
+and a second green. Cyan sits between the two, 43 from cobalt and 58 from green. Red is the colour Gym's figure lights a working muscle in,
+and the one hue chosen against the spacing: amber is 27 degrees away and berry 36, but amber is
+a brown and berry a pink, 0.10 and 0.12 from it in OKLab where green and cyan are 0.13 apart. Amber is kept dark enough to read as brown beside the signal's orange.
 
 **The accent is cobalt, and it is borrowed rather than invented:** it is the navy of the
 suit in the portrait, which is the one photograph on the site. That is why it sits with the
@@ -679,7 +681,7 @@ component throws at build** if `branches` has a different length from the dictio
 `flow.branches`, or if a name is missing from that project's `stack` - the diagram may only
 show what the project page's stack lists.
 
-⚠️ **The shape is fixed**, and it is the one all five projects share: an entry, a core, a
+⚠️ **The shape is fixed**, and it is the one all six projects share: an entry, a core, a
 lane of two or three parallel services, then either an exit (`pipeline`) or back to the
 entry (`roundTrip`). A project with another shape means extending the component
 deliberately, not feeding it different data.
@@ -2454,8 +2456,8 @@ duplication worth an abstraction.
   the title, the tagline, the description, the measured result and "Read the write-up". 5 :
   7 from 64rem, the words and then the drawing, which is what gives the drawing the 30rem it
   is drawn left to right from. Stacked on anything narrower, the drawing comes first.
-- **A project that makes videos shows them** ([ReelStage.astro](../src/components/ReelStage.astro),
-  `reels` in site.ts, BounceReel only): three phones on an ink stage lit in the project's
+- **A project with videos shows them** ([ReelStage.astro](../src/components/ReelStage.astro),
+  `reels` in site.ts, BounceReel's own videos and Gym recorded on a phone): three phones on an ink stage lit in the project's
   hue, held like a hand of cards with the middle one in front, playing. They fan out when
   the card is picked up. Where another card has its measured result, this one has three
   `figures` in a row, each on a trace.
@@ -2510,17 +2512,18 @@ flow.css.
   from 40rem), the year large in the hue on a tint of it with a trace down its edge. One
   record, so one tile rather than three. Under it the links, with the live address of a
   project that has one as the filled button, named by its host.
-- **What it makes**, where the project has `reels` (BounceReel only), before the diagram,
-  because the videos say what the product is faster than its request does: a phone per tile
-  on the same lit stage as the card, the game's name and its rule under it. Three to a row,
+- **The videos**, where the project has `reels`, before the diagram, because they say what the
+  product is faster than its request does. The heading is the project's own ("What it makes" for
+  BounceReel, "On the phone" for Gym, `projects.reelLabels`): a phone per tile
+  on the same lit stage as the card, the video's name and its line under it. Three to a row,
   and under 40rem a row to swipe with the next one showing at the edge. Each is two `<video>`
   elements, one shown: `.phone-live` plays by itself, muted, and `.phone-still`, for reduced
   motion, waits to be started. Both have controls, and the hidden one fetches nothing.
 - **The request diagram** on the band (§6).
-- **Demo**, where the project has one (`demo` in site.ts, BounceReel and Object Detection): the
+- **Demo**, where the project has one (`demo` in site.ts, BounceReel, Gym and Object Detection): the
   screen recording in a tile with a narrow frame, controls, no autoplay and
   `preload="none"`, so the page pays for the webp poster (153 KB for Object Detection, 84 KB
-  for BounceReel) and nothing else until the reader presses play. After the diagram, which
+  for BounceReel, 104 KB for Gym) and nothing else until the reader presses play. After the diagram, which
   names what the recording shows side by side. Object Detection's poster is a frame
   with the pointer taken out. The clip is on R2, not in the repo
   (routing-and-deploy.md §5).
@@ -2550,7 +2553,7 @@ flow.css.
 - **Overview** is text on the ground, not tiles: the opening paragraph across 7 of 12
   columns at a spoken size, and the rest beside it in the other 5 as a note on a trace in
   the hue, the way a margin note sits beside the text it qualifies.
-- **Inside the product**, where the project has `screens` (BounceReel only), on the band after
+- **Inside the product**, where the project has `screens` (BounceReel and Gym), on the band after
   the overview: its pages as pictures, two to a row, each in a tile with the demo's narrow
   frame and a title and a line under it. An even number of them, so the last row is full.
 - **Dataset and training** is a write-up in balanced columns on the ground, the paragraphs
@@ -2651,13 +2654,15 @@ each its own box at its own line height, so what is measured is what is drawn.
   for the height a five-level pipeline is short of. ⚠️ A row of nodes shares one type size,
   the largest at which every word in it fits, and a word that fits at none is left out of the
   choice and hyphenated at a compound's joint: "Anwendungs-protokolle".
-- **A project with videos shows them instead** (BounceReel): the three phones of its card,
+- **A project with videos shows them instead** (BounceReel and Gym): the three phones of its card,
   each on its video's first frame, since a preview cannot play one.
 - **The games index is the wall**: the heading with its intro beside it, as the page sets
   them, and the seven boards in a row under them. Four over three beside the text left each
   board too small to read as its game.
-- **The projects index** is the five projects as rows, each with its hue down the edge,
-  its year, title and line.
+- **The projects index** is the six projects as rows, each with its hue down the edge,
+  its year, title and line. Six rows with two-line text are about what the card's height
+  holds, so the padding between them is tight. ⚠️ Its scales end at 0.72: a seventh project
+  needs a look at this card, since past the last scale the rows run off it without a word.
 
 ---
 
@@ -2669,12 +2674,15 @@ each its own box at its own line height, so what is measured is what is drawn.
 | 2 | **The games wall is composed for seven games.** The spans in [index.css](../src/styles/games/index.css) are set by position (6 + 6, 4 + 4 + 4, 6 + 6); an eighth game would sit alone at half width. | known limit |
 | 3 | **Some boards are not whole on load.** Battleship's two waters and their fleets end at 1109 at 1440x900, so they need about 210px of scroll (54px squares were chosen over 39px ones that would fit). On a phone the head of every game page ends 350 to 400px down, so a board is whole once the stage is scrolled under the header. | known limit |
 | 4 | **The project deck is written for up to six projects.** Each card's step back runs on the next card's named view timeline, and `timeline-scope` on `.deck` lists six names. A seventh project would stack but not step back when the eighth arrived. | known limit |
-| 5 | **A project's hue is one of five.** `ProjectHue` in site.ts and `--hue-*` in global.css hold cobalt, berry, amber, green and cyan, one per project today. A sixth project repeats one or adds a sixth hue, with a light and a dark value checked against the contrast figures in §1. | known limit |
+| 5 | **A project's hue is one of six.** `ProjectHue` in site.ts and `--hue-*` in global.css hold cobalt, berry, amber, green, cyan and red, one per project today. A seventh project repeats one or adds a seventh hue, with a light and a dark value checked against the contrast figures in §1. | known limit |
 
 ---
 
 ## Changelog
 
+- 2026-12-25 - Gym is the second project, in a sixth hue, red (§1): its card and its page play the
+  app on three phones, and the heading over a project's videos is its own (§10). The share card of
+  the projects index sets its rows tighter, so six stay inside it (§10).
 - 2026-12-23 - BounceReel is the first project, in cyan: its card plays three of its videos in
   phones over a row of figures, and its page opens on them and shows the product's pages (§1,
   §10). A live address is the filled button in a project page's head, named by its host.

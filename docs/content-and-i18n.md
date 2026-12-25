@@ -25,7 +25,7 @@ rather than rendering a gap.
 | which project a degree's thesis was | `thesis` on the degree in `education` in [src/site.ts](../src/site.ts), left out while it has none, with the thesis's label as `education.degrees.<id>.thesis` in every dictionary, there on every degree so the dictionary keeps one shape |
 | a project's measured result on its card | `outcome` on the project in [src/site.ts](../src/site.ts) (the figure, what it is compared with, the digits and a unit), with its words as `projects.outcomes.<id>` in every dictionary, `{from}` where the compared figure goes |
 | a project's demo clip | `demo` on the project in [src/site.ts](../src/site.ts): the clip's URL on media.vukcvetkovic.com, its poster imported from src/assets, and the clip's width and height. The section's name is `projects.detail.demo` in every dictionary. Hosting: [routing-and-deploy.md §5](./routing-and-deploy.md#5-cloudflare-and-what-actually-ships) |
-| the figures, the videos or the product's pages a project shows | `figures`, `reels` and `screens` on the project in [src/site.ts](../src/site.ts), with their words as `projects.figures.<id>` and as `reels` and `screens` under the project in every dictionary, in the same order - §5.2 |
+| the figures, the videos or the product's pages a project shows | `figures`, `reels` and `screens` on the project in [src/site.ts](../src/site.ts), with their words as `projects.figures.<id>` and as `reels` and `screens` under the project in every dictionary, in the same order. The heading over the videos is `projects.reelLabels.<id>` - §5.2 |
 | a project, its stack, its results table | `projects` in [src/site.ts](../src/site.ts) + `projects.items` in every dictionary - §5 |
 | **add or remove a language** | five places, every one checked by the compiler - §6 |
 | how a locale prefix is put onto a path | `localizePath` in [src/i18n/utils.ts](../src/i18n/utils.ts) - and read [routing-and-deploy.md](./routing-and-deploy.md) first, it is coupled to `build.format` |
@@ -147,17 +147,18 @@ Three things about the registry are not obvious from reading it:
   tree-shakes it, so only the marks actually referenced reach the bundle. No image file is
   involved, which is the point: a path taking `currentColor` works in both themes and costs
   no request.
-- **Thirteen of the 41 entries have no free brand mark** and use a lucide outline quoted as
+- **Fifteen of the 46 entries have no free brand mark** and use a lucide outline quoted as
   path data instead. Amazon and Microsoft had theirs removed from simple-icons over
   trademark, SQL is a standard rather than a product, and Tkinter, Pyshark and Matplotlib
-  simply have none, and neither do Web Audio, D1, R2 and Durable Objects. The four Microsoft
+  simply have none, and neither do Web Audio, IndexedDB, Service Worker, D1, R2 and Durable Objects. The four Microsoft
   ones all take the .NET violet and Cloudflare's three the Workers' orange, which keeps each
   a family, and every outline takes a glyph none of the others use. `stroked: true` is what
   switches [TechIcon.astro](../src/components/TechIcon.astro) from a fill to a stroke.
 - **`darkHex` exists because a brand colour that carries on paper can close up on the
-  dark ground** - 24 of the 41 entries need one. `hex` is the light-mode colour and
-  `darkHex` the substitute. Five entries have **no `hex` at all** and so sit at the text
-  tone: `SQL`, `Tkinter`, `Pyshark`, `Matplotlib` and `Web Audio` have no published colour
+  dark ground** - 25 of the 46 entries need one. `hex` is the light-mode colour and
+  `darkHex` the substitute. Seven entries have **no `hex` at all** and so sit at the text
+  tone: `SQL`, `Tkinter`, `Pyshark`, `Matplotlib`, `Web Audio`, `IndexedDB` and
+  `Service Worker` have no published colour
   to borrow, and a guessed one would be the only invented value in the file. Paddle is the
   one the other way round: its yellow is 1.4:1 on white, so `hex` is a dark gold and
   `darkHex` is the brand's own.
@@ -192,14 +193,14 @@ No layout changes: the homepage deck, the index and the detail page are all fram
 take whatever is in the array.
 
 **In [src/site.ts](../src/site.ts)**, add to `projects`. The array is the order they are shown
-in everywhere, and BounceReel, the one that is a product with users, stays first:
+in everywhere. The two that are products with users lead it, BounceReel first and Gym after it:
 
 | Field | Notes |
 |---|---|
 | `id` | the key under `projects.items` in the dictionaries. Must exist there first, or it is a type error (§3) |
 | `slug` | last path segment under `/projects/`. Drives `getStaticPaths` in all four project routes |
 | `year` | shown on the project's card and as the figure in its page's title block |
-| `hue` | `cobalt`, `berry`, `amber`, `green` or `cyan` - the colour its card and its page are drawn in (`[data-hue]` in global.css). Five projects use the five, and a sixth repeats one or adds a hue to `ProjectHue`, `--hue-*` (a light and a dark value) and `[data-hue]`, and to `readHues` in [src/og/cards.ts](../src/og/cards.ts) |
+| `hue` | `cobalt`, `berry`, `amber`, `green`, `cyan` or `red` - the colour its card and its page are drawn in (`[data-hue]` in global.css). Six projects use the six, and a seventh repeats one or adds a hue to `ProjectHue`, `--hue-*` (a light and a dark value) and `[data-hue]`, and to `readHues` in [src/og/cards.ts](../src/og/cards.ts) |
 | `tech` | the short identifying list, as tags under the drawing on the project's card |
 | `stack` | the full list, grouped by **service** rather than category. Only the detail page shows it. A group's optional `source` is that service's own repository, for a project split across several, and puts a link on its tile |
 | `flowShape` | `roundTrip` or `pipeline` - the topology of the request diagram, see below |
@@ -292,15 +293,15 @@ component, in all four project routes.
 
 ### 5.2 A project shown rather than drawn
 
-Three optional fields are for a project that has something to look at. BounceReel is the one
-that fills them. Each keeps its files or figures in [src/site.ts](../src/site.ts) and its
+Three optional fields are for a project that has something to look at. BounceReel and Gym
+fill them. Each keeps its files or figures in [src/site.ts](../src/site.ts) and its
 words in the dictionaries, joined **by position**, and a different length on the two sides
 throws at build.
 
 | Field | In site.ts | In every dictionary |
 |---|---|---|
 | `figures` | three figures as they print, the same in every language | `projects.figures.<id>`, the word under each |
-| `reels` | videos the project makes: `slug`, `name`, `loop` (the card's), `clip` (the page's) and `poster` | `reels` under the project, one line each |
+| `reels` | three videos, ones the project makes (BounceReel) or recordings of it on a phone (Gym): `slug`, `loop` (the card's), `clip` (the page's) and `poster`. The second is the one in front on the card | `reels` under the project, a `title` and a `body` each, and `projects.reelLabels.<id>`, the heading they stand under |
 | `screens` | pages of the product, 1600x1000 each and an even number of them, since they are set two to a row | `screens` under the project, a `title` and a `body` each |
 
 `reels` also decides the project's picture: its card and its share card show the videos in
@@ -309,6 +310,13 @@ three phones where another project has its request drawn. The request stays on t
 
 - ⚠️ **A reel's `slug` is its poster's file name** under `src/assets/<project slug>/`. The
   share card reads the file by that path, outside Astro's image pipeline.
+- **A video's name is in the dictionaries even where it is the same word in all four**, as the
+  games' titles are: "Ball Race" is, and "A workout" is not.
+- ⚠️ **Gym's exercise count is written twice**: `figures` in site.ts and the copy in every
+  dictionary both say 91. The app's list is `EXERCISES` in its own repository, and one that
+  joins it changes both.
+- **Gym's figure is a derivative of Z-Anatomy under CC BY-SA 4.0**, so its copy names the atlas
+  and the licence in `features`. That line stays for as long as the figure is shown.
 - The clips are on R2: sizes and encode settings are in
   [routing-and-deploy.md §5](./routing-and-deploy.md#video-lives-on-r2-not-in-the-repo).
 - `projects.index.intro` speaks for every project, so it has to stay true of one that shows
@@ -454,6 +462,9 @@ anybody as protection - see
 
 ## Changelog
 
+- 2026-12-25 - Gym joins as the second project. `ProjectHue` gains `red`, the registry goes from
+  41 technologies to 46, a reel's name moves from site.ts to a `title` in the dictionaries, and
+  the heading over a project's videos is its own, `projects.reelLabels.<id>` (§5.2).
 - 2026-12-23 - BounceReel joins as the first project. A project can carry `figures`, `reels`,
   `screens` and `product` (§5.2), `ProjectHue` gains `cyan`, and the registry goes from 28
   technologies to 41.

@@ -9,6 +9,14 @@ import goalRushPoster from "./assets/bouncereel/goal-rush.jpg";
 import homeShot from "./assets/bouncereel/home.jpg";
 import libraryShot from "./assets/bouncereel/library.jpg";
 import pricingShot from "./assets/bouncereel/pricing.jpg";
+import gymBodyShot from "./assets/gym/body.jpg";
+import gymPoster from "./assets/gym/demo.jpg";
+import gymExercisePoster from "./assets/gym/exercise.jpg";
+import gymHomeShot from "./assets/gym/home.jpg";
+import gymMovementShot from "./assets/gym/movement.jpg";
+import gymPlanShot from "./assets/gym/plan.jpg";
+import gymProgressPoster from "./assets/gym/progress.jpg";
+import gymWorkoutPoster from "./assets/gym/workout.jpg";
 
 /**
  * Facts, not copy.
@@ -160,30 +168,30 @@ export interface FlowTech {
 /**
  * The colour a project is drawn in: the accent of its card and of its own
  * page, so its request diagram, its step numbers and its result bars are all
- * in it (`[data-hue]` in global.css). Five projects in five hues read as five
- * products of one studio rather than one card five times. Language-neutral,
+ * in it (`[data-hue]` in global.css). Six projects in six hues read as six
+ * products of one studio rather than one card six times. Language-neutral,
  * so it lives here with the rest of what a project is.
  */
-export type ProjectHue = "cobalt" | "berry" | "amber" | "green" | "cyan";
+export type ProjectHue = "cobalt" | "berry" | "amber" | "green" | "cyan" | "red";
 
 /**
- * A video the project itself makes, shown playing in a phone: three of them
- * are BounceReel's picture on its card, where another project has its request
- * drawn, and the first thing on its page.
+ * A video shown playing in a phone: one the project itself makes (BounceReel)
+ * or a recording of it on the phone it was made for (Gym). Three of them are
+ * the project's picture on its card, where another has its request drawn, and
+ * the first thing on its page. The second of the three is the one in front.
  *
  * Both files are 9:16 H.264 with no sound, on the R2 bucket like `demo`
  * (docs/routing-and-deploy.md §5). `loop` is nine seconds at 360x640 for the
  * cards, about 320 KB each, and `clip` the whole video at 540x960 for the
  * page. `poster` is the video's first frame, and all a reader who asked for
- * less motion sees. The line under each on the page is `reels` in the
- * dictionaries, in the same order, which ProjectDetail.astro checks at build.
+ * less motion sees. The name and the line under each on the page are `reels`
+ * in the dictionaries, in the same order, which ProjectDetail.astro checks at
+ * build, and the section's heading is `projects.reelLabels.<id>` there.
  */
 export interface Reel {
   /** The poster's file name under src/assets/<project slug>/, which is how the
       share card reads it: it is drawn outside Astro's image pipeline. */
   slug: string;
-  /** The game's name, the same word in every language. */
-  name: string;
   loop: string;
   clip: string;
   poster: ImageMetadata;
@@ -230,7 +238,7 @@ export interface Project {
    * the frame's shape before anything has loaded.
    */
   demo?: { src: string; poster: ImageMetadata; width: number; height: number };
-  /** Videos the project makes, playing on its card and at the top of its page. */
+  /** Videos of the project, playing on its card and at the top of its page. */
   reels?: Reel[];
   /**
    * Pages of the product as pictures, 1600x1000 each and an even number of
@@ -357,8 +365,8 @@ const education: Degree[] = [
  * results table and in the prose instead of as two more chips in a list.
  *
  * BounceReel is first because it is the one that is a product: people sign up,
- * pay for it and use it. Its repository is private, so it has a live address
- * and no source.
+ * pay for it and use it. Gym, the other product, follows it. Both repositories
+ * are private, so each has a live address and no source.
  *
  * Filling in either URL in `links` is enough for the link to appear - the rows
  * drop the ones with no href. The thesis is four repositories and Easy Breathe
@@ -395,21 +403,18 @@ const projects: Project[] = [
     reels: [
       {
         slug: "ball-race",
-        name: "Ball Race",
         loop: "https://media.vukcvetkovic.com/bouncereel-ball-race-card.mp4",
         clip: "https://media.vukcvetkovic.com/bouncereel-ball-race-full.mp4",
         poster: ballRacePoster,
       },
       {
         slug: "arena-clash",
-        name: "Arena Clash",
         loop: "https://media.vukcvetkovic.com/bouncereel-arena-clash-card.mp4",
         clip: "https://media.vukcvetkovic.com/bouncereel-arena-clash-full.mp4",
         poster: arenaClashPoster,
       },
       {
         slug: "goal-rush",
-        name: "Goal Rush",
         loop: "https://media.vukcvetkovic.com/bouncereel-goal-rush-card.mp4",
         clip: "https://media.vukcvetkovic.com/bouncereel-goal-rush-full.mp4",
         poster: goalRushPoster,
@@ -427,6 +432,70 @@ const projects: Project[] = [
     },
     screens: [homeShot, gameShot, libraryShot, pricingShot],
     links: { live: "https://bouncereel.com" },
+  },
+  {
+    id: "gym",
+    slug: "gym",
+    year: "2026",
+    hue: "red",
+    product: true,
+    flowShape: "pipeline",
+    /*
+     * One set checked off. The tap runs on nothing, what it does at once is the
+     * app's own React, and of the three things that follow only the saving has a
+     * technology to name: the browser's database on the phone. The Worker and D1
+     * are where it is sent afterwards.
+     */
+    flowTech: {
+      entry: [],
+      core: ["React"],
+      branches: [[], ["IndexedDB"], []],
+      exit: ["Cloudflare Workers", "D1"],
+    },
+    tech: ["React", "Cloudflare Workers", "D1", "IndexedDB", "Blender"],
+    /* The figure is a program of its own: it runs on a computer and leaves the
+       videos the app plays, so its names belong to no part of the running app. */
+    stack: [
+      { id: "app", items: ["React", "Tailwind CSS", "Vite"] },
+      { id: "offline", items: ["Service Worker", "IndexedDB"] },
+      { id: "api", items: ["Cloudflare Workers", "D1", "Durable Objects", "Resend"] },
+      { id: "figure", items: ["Blender", "Python", "NumPy", "FFmpeg"] },
+    ],
+    /* The app on a phone, recorded with a made-up account. The figure is the one
+       in front, because it is what no other workout log has. */
+    reels: [
+      {
+        slug: "workout",
+        loop: "https://media.vukcvetkovic.com/gym-workout-card.mp4",
+        clip: "https://media.vukcvetkovic.com/gym-workout-full.mp4",
+        poster: gymWorkoutPoster,
+      },
+      {
+        slug: "exercise",
+        loop: "https://media.vukcvetkovic.com/gym-exercise-card.mp4",
+        clip: "https://media.vukcvetkovic.com/gym-exercise-full.mp4",
+        poster: gymExercisePoster,
+      },
+      {
+        slug: "progress",
+        loop: "https://media.vukcvetkovic.com/gym-progress-card.mp4",
+        clip: "https://media.vukcvetkovic.com/gym-progress-full.mp4",
+        poster: gymProgressPoster,
+      },
+    ],
+    /* The exercises and the muscle groups in the app's own list, and what a set
+       that went to plan takes. The copy says 91 as well, in every dictionary. */
+    figures: ["91", "16", "1"],
+    /* The landing page and then the app, on a computer. The poster is the stats
+       of a full week, drawn at 2400px rather than taken from the clip. */
+    demo: {
+      src: "https://media.vukcvetkovic.com/gym-app.mp4",
+      poster: gymPoster,
+      width: 1720,
+      height: 992,
+    },
+    screens: [gymHomeShot, gymMovementShot, gymPlanShot, gymBodyShot],
+    links: { live: "https://gym.vukcvetkovic.com" },
   },
   {
     id: "objectDetection",

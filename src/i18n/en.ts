@@ -140,6 +140,13 @@ const en = {
         same order. Read as one line with the figure: "3 games". */
     figures: {
       bounceReel: ["games", "a video, to the second", "at 1080×1920"],
+      gym: ["exercises", "muscle groups", "tap for a set"],
+    },
+    /** What a project's videos are, the heading they stand under on its page:
+        one makes them and the other is an app being used. */
+    reelLabels: {
+      bounceReel: "What it makes",
+      gym: "On the phone",
     },
     /** And back out of it. */
     back: "Projects",
@@ -157,7 +164,6 @@ const en = {
     detail: {
       year: "Year",
       demo: "Demo",
-      reels: "What it makes",
       screens: "Inside the product",
       context: "Context",
       domain: "Domain",
@@ -175,9 +181,9 @@ const en = {
      * The captions in the request diagram, shared by every project.
      *
      * They name what a stage *is* rather than what it holds, which is why they
-     * are written once here instead of five times under `items`: the core
-     * orchestrates on all five projects, the lane runs in parallel on all five,
-     * and the terminal at the end is the output on the four that have one.
+     * are written once here instead of six times under `items`: the core
+     * orchestrates on all six projects, the lane runs in parallel on all six,
+     * and the terminal at the end is the output on the five that have one.
      *
      * Each is set inside the card it belongs to, in the diagram's mono voice -
      * so a node reads as a header and a body rather than as a box with a word
@@ -208,6 +214,9 @@ const en = {
       studio: "Studio",
       billing: "Payments and email",
       publishing: "Publishing",
+      app: "App",
+      offline: "Offline",
+      figure: "The figure",
     },
 
     items: {
@@ -305,15 +314,25 @@ const en = {
         ],
 
         /*
-         * `reels` and `screens` are the lines under this project's videos and
-         * page pictures, in the order of `reels` and `screens` in src/site.ts,
-         * where the files and the games' names are. ProjectDetail.astro throws
-         * at build if the lengths differ. The other projects have neither.
+         * `reels` and `screens` are the names and lines under this project's
+         * videos and page pictures, in the order of `reels` and `screens` in
+         * src/site.ts, where the files are. ProjectDetail.astro throws at build
+         * if the lengths differ. A game's name is the same in every language
+         * and is still here, because Gym's videos have names that are not.
          */
         reels: [
-          "Two balls break through layers of ever bigger numbers. The first one through the last layer wins.",
-          "Every flag hangs on strings and cuts everyone else’s. The last one standing wins.",
-          "Ninety minutes, two sides, and one goal that keeps circling the pitch.",
+          {
+            title: "Ball Race",
+            body: "Two balls break through layers of ever bigger numbers. The first one through the last layer wins.",
+          },
+          {
+            title: "Arena Clash",
+            body: "Every flag hangs on strings and cuts everyone else’s. The last one standing wins.",
+          },
+          {
+            title: "Goal Rush",
+            body: "Ninety minutes, two sides, and one goal that keeps circling the pitch.",
+          },
         ],
         screens: [
           {
@@ -331,6 +350,133 @@ const en = {
           {
             title: "The plans",
             body: "One free and three paid, by the month or by the year.",
+          },
+        ],
+      },
+
+      gym: {
+        title: "Gym",
+        tagline: "A workout log that fills in your sets, shows which muscle works and tells you when to add weight.",
+        description:
+          "A workout app made for the phone. It knows which day of the plan is due, fills in the weight and reps from last time, times the rest and suggests the next weight. Each of its 91 exercises is shown by an anatomical figure that moves, with the working muscle in red. Everything works without a connection and goes to the server when there is one again. I built all of it myself: the app, the server and the figure.",
+        metaTitle: "Gym - Vuk Cvetković",
+        metaDescription:
+          "A workout app by Vuk Cvetković: a training plan, sets logged with one tap, 91 exercises on an anatomical figure, and all of it works offline. Built with React and Cloudflare.",
+        context: "My own product, live at gym.vukcvetkovic.com",
+        domain: "Strength training, on the phone",
+
+        flow: {
+          entry: "One tap on a set",
+          entryLabel: "",
+          core: "The app on the phone",
+          branches: [
+            { title: "Screen", badge: "The set turns green" },
+            { title: "Phone storage", badge: "Saved without a signal" },
+            { title: "Rest timer", badge: "Starts by itself" },
+          ],
+          exit: "The account on the server",
+          exitLabel: "",
+          exitNote: "Sent once there is a connection",
+        },
+
+        overview: [
+          "Gym is a workout app. You write a plan once, or import one from a file, and from then on the app knows which day is due, fills in the weight and reps of every set and starts the rest when you check a set off. When every set reaches the top of its range it suggests more weight, and you decide.",
+          "Each of the 91 exercises is shown by an anatomical figure in a three-second loop, with the working muscle in red and the ones that help in pale orange. People join by invitation, everyone has a plan of their own, and all of it is in English and in Serbian.",
+        ],
+
+        steps: [
+          {
+            title: "The plan says what is due",
+            body: "The next workout is always the next day of the plan, whatever the calendar says. Miss a Tuesday and that workout waits for Thursday. A day can also be skipped, and an extra workout never changes the order.",
+          },
+          {
+            title: "The sets are already filled in",
+            body: "Weight and reps come from last time, with one more rep on the first set that has room for it. A set that goes as written takes one tap, and for the long bar the app says which plates go on each side.",
+          },
+          {
+            title: "A check saves the set and starts the rest",
+            body: "The set turns green, the change is written to a database on the phone itself, and the rest starts counting. The app remembers the moment the rest ends, so the time is right even after the phone was locked.",
+          },
+          {
+            title: "The server gets it afterwards",
+            body: "A second and a half after a change the app sends it to the server. Without a connection it keeps the change and tries again. Every device on the same account ends up with the same plan and the same workouts.",
+          },
+          {
+            title: "The next weight is worked out",
+            body: "When a workout ends, the plan takes over the weights that were lifted. If every set reached the top of its range, the app suggests more weight. If the reps fell under the range two workouts in a row, it suggests less. It only ever suggests.",
+          },
+        ],
+
+        features: [
+          {
+            title: "91 exercises, drawn",
+            body: "Every movement can be stopped and turned slowly with a thumb. Beside it are a close-up of the muscle and instructions, step by step.",
+          },
+          {
+            title: "A figure made for the app",
+            body: "The body comes from Z-Anatomy, an open anatomical atlas (CC BY-SA 4.0). A program in Python gives it a skeleton with joints, works out how the muscles move through 61 positions and draws every exercise in Blender.",
+          },
+          {
+            title: "Works without a signal",
+            body: "The app, the plan and all the figures are kept on the phone, so a workout in a basement goes like any other. It can be added to the home screen and opens like any other app.",
+          },
+          {
+            title: "Supersets and drop sets",
+            body: "A superset goes round by round, with one rest after each round. For a drop set the app suggests about a fifth less weight and goes on without a rest.",
+          },
+          {
+            title: "Stats and body",
+            body: "Sets per muscle lit on the body, records and the estimated one-rep max, the weekly average of body weight and the day the goal will be reached.",
+          },
+          {
+            title: "Friends",
+            body: "Friends see each other’s plans, workouts and records, and never body weight, measurements or notes. Messages arrive at once, and as a notification when the app is closed.",
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          "Everything rests on one rule: nothing waits for the network. A set is saved on the phone first and sent to the server afterwards, so the app answers at once even in a gym where the signal comes and goes.",
+          "Gym is a whole product by one person. I designed the screens and the training rules, wrote the app and the API, and built the program that draws every exercise. The training logic, the accounts and the sync are covered by automated tests.",
+        ],
+
+        reels: [
+          {
+            title: "A workout",
+            body: "Start the day that is due, check off the sets and take the weight the app suggests.",
+          },
+          {
+            title: "The figure",
+            body: "Stop it or turn it with a thumb, and see which muscle works.",
+          },
+          {
+            title: "Progress",
+            body: "The week lit on the body, the exercises behind each muscle, body weight, steps and measurements.",
+          },
+        ],
+        screens: [
+          {
+            title: "The home page",
+            body: "The figure changes with the exercise, and the page is in English and in Serbian.",
+          },
+          {
+            title: "An exercise",
+            body: "The movement, the muscles it hits, its days in the plan and its history.",
+          },
+          {
+            title: "The plan",
+            body: "The training days with their exercises, and how many sets a week each muscle gets.",
+          },
+          {
+            title: "The body",
+            body: "Body weight by the week and the way to the goal, steps and measurements.",
           },
         ],
       },

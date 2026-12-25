@@ -21,7 +21,7 @@ plus a project write-up section, in **four languages** (English, Serbian, French
   stylesheet beside it (`home.css`, `project.css`, `flow.css`, `notfound.css`, `games/`).
 - **Cloudflare** through `@astrojs/cloudflare`, whose only job here is `imageService:
   'compile'` and the assets shape. Nothing in the repository runs the deploy.
-- **64 pages**, 4 locales, 5 projects, 7 games. Three woff2 faces, a handful of webp
+- **68 pages**, 4 locales, 6 projects, 7 games. Three woff2 faces, a handful of webp
   variants, and **no CSS file at all** - global.css is inlined into every document and each
   page area's stylesheet only into the pages that show it, and
   five small inline blocks cover the pre-paint theme script, the theme toggle, menu

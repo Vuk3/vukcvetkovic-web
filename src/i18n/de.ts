@@ -117,6 +117,11 @@ const de: Dict = {
     },
     figures: {
       bounceReel: ['Spiele', 'pro Video, auf die Sekunde', 'in 1080×1920'],
+      gym: ['Übungen', 'Muskelgruppen', 'Tipp pro Satz'],
+    },
+    reelLabels: {
+      bounceReel: 'Was dabei entsteht',
+      gym: 'Auf dem Handy',
     },
     back: 'Projekte',
 
@@ -132,7 +137,6 @@ const de: Dict = {
     detail: {
       year: 'Jahr',
       demo: 'Demo',
-      reels: 'Was dabei entsteht',
       screens: 'Das Produkt in Bildern',
       context: 'Rahmen',
       domain: 'Domäne',
@@ -169,6 +173,9 @@ const de: Dict = {
       studio: 'Studio',
       billing: 'Zahlungen und E-Mails',
       publishing: 'Veröffentlichung',
+      app: 'App',
+      offline: 'Offline',
+      figure: 'Die Figur',
     },
 
     items: {
@@ -266,9 +273,18 @@ const de: Dict = {
         ],
 
         reels: [
-          'Zwei Bälle durchbrechen Schichten immer größerer Zahlen. Wer zuerst durch die letzte kommt, gewinnt.',
-          'Jede Flagge hängt an Fäden und kappt die der anderen. Die letzte im Spiel gewinnt.',
-          'Neunzig Minuten, zwei Seiten und ein Tor, das ständig um das Spielfeld kreist.',
+          {
+            title: 'Ball Race',
+            body: 'Zwei Bälle durchbrechen Schichten immer größerer Zahlen. Wer zuerst durch die letzte kommt, gewinnt.',
+          },
+          {
+            title: 'Arena Clash',
+            body: 'Jede Flagge hängt an Fäden und kappt die der anderen. Die letzte im Spiel gewinnt.',
+          },
+          {
+            title: 'Goal Rush',
+            body: 'Neunzig Minuten, zwei Seiten und ein Tor, das ständig um das Spielfeld kreist.',
+          },
         ],
         screens: [
           {
@@ -286,6 +302,133 @@ const de: Dict = {
           {
             title: 'Die Tarife',
             body: 'Ein kostenloser und drei bezahlte, monatlich oder jährlich.',
+          },
+        ],
+      },
+
+      gym: {
+        title: 'Gym',
+        tagline: 'Ein Trainingstagebuch, das Ihre Sätze ausfüllt, den arbeitenden Muskel zeigt und sagt, wann mehr Gewicht dran ist.',
+        description:
+          'Eine Trainings-App für das Handy. Sie weiß, welcher Tag des Plans dran ist, trägt Gewicht und Wiederholungen vom letzten Mal ein, misst die Pause und schlägt das nächste Gewicht vor. Jede der 91 Übungen zeigt eine anatomische Figur in Bewegung, mit dem arbeitenden Muskel in Rot. Alles funktioniert ohne Verbindung und geht an den Server, sobald es wieder eine gibt. Ich habe alles selbst gebaut: die App, den Server und die Figur.',
+        metaTitle: 'Gym - Vuk Cvetković',
+        metaDescription:
+          'Eine Trainings-App von Vuk Cvetković: ein Trainingsplan, Sätze mit einem Tipp erfasst, 91 Übungen an einer anatomischen Figur, und alles funktioniert offline. Mit React und Cloudflare.',
+        context: 'Mein eigenes Produkt, online auf gym.vukcvetkovic.com',
+        domain: 'Krafttraining, auf dem Handy',
+
+        flow: {
+          entry: 'Ein Tipp auf einen Satz',
+          entryLabel: '',
+          core: 'Die App auf dem Handy',
+          branches: [
+            { title: 'Bildschirm', badge: 'Der Satz wird grün' },
+            { title: 'Handyspeicher', badge: 'Gesichert auch ohne Netz' },
+            { title: 'Pausentimer', badge: 'Startet von selbst' },
+          ],
+          exit: 'Das Konto auf dem Server',
+          exitLabel: '',
+          exitNote: 'Gesendet, sobald es Verbindung gibt',
+        },
+
+        overview: [
+          'Gym ist eine Trainings-App. Sie schreiben einmal einen Plan oder importieren ihn aus einer Datei. Danach weiß die App, welcher Tag dran ist, füllt Gewicht und Wiederholungen für jeden Satz aus und startet die Pause, sobald Sie einen Satz abhaken. Erreichen alle Sätze das obere Ende ihres Bereichs, schlägt sie mehr Gewicht vor, und Sie entscheiden.',
+          'Jede der 91 Übungen zeigt eine anatomische Figur in einer Schleife von drei Sekunden, der arbeitende Muskel in Rot, die helfenden in hellem Orange. Neue Konten gibt es auf Einladung, jeder hat seinen eigenen Plan, und alles gibt es auf Englisch und auf Serbisch.',
+        ],
+
+        steps: [
+          {
+            title: 'Der Plan sagt, was dran ist',
+            body: 'Das nächste Training ist immer der nächste Tag des Plans, egal was der Kalender sagt. Wer den Dienstag verpasst, macht dieses Training am Donnerstag. Ein Tag lässt sich auch überspringen, und ein zusätzliches Training ändert die Reihenfolge nicht.',
+          },
+          {
+            title: 'Die Sätze sind schon ausgefüllt',
+            body: 'Gewicht und Wiederholungen kommen vom letzten Mal, mit einer Wiederholung mehr im ersten Satz, in dem noch Platz ist. Läuft ein Satz wie geplant, reicht ein Tipp. Bei der Langhantel steht auch dabei, welche Scheiben auf jede Seite kommen.',
+          },
+          {
+            title: 'Ein Haken sichert den Satz und startet die Pause',
+            body: 'Der Satz wird grün, die Änderung kommt in eine Datenbank auf dem Handy selbst, und die Pause läuft. Die App merkt sich den Moment, in dem die Pause endet, also stimmt die Zeit auch, wenn das Handy gesperrt war.',
+          },
+          {
+            title: 'Der Server bekommt es danach',
+            body: 'Anderthalb Sekunden nach einer Änderung schickt die App sie an den Server. Ohne Verbindung behält sie die Änderung und versucht es erneut. So hat jedes Gerät mit demselben Konto denselben Plan und dieselben Trainings.',
+          },
+          {
+            title: 'Das nächste Gewicht wird berechnet',
+            body: 'Am Ende des Trainings übernimmt der Plan die bewegten Gewichte. Haben alle Sätze das obere Ende des Bereichs erreicht, schlägt die App mehr Gewicht vor. Liegen die Wiederholungen zweimal nacheinander unter dem Bereich, schlägt sie weniger vor. Es bleibt immer ein Vorschlag.',
+          },
+        ],
+
+        features: [
+          {
+            title: '91 gezeichnete Übungen',
+            body: 'Jede Bewegung lässt sich anhalten und mit dem Daumen langsam durchgehen. Dazu gibt es den Muskel aus der Nähe und eine Anleitung, Schritt für Schritt.',
+          },
+          {
+            title: 'Eine Figur, für die App gemacht',
+            body: 'Der Körper stammt aus Z-Anatomy, einem offenen Anatomie-Atlas (CC BY-SA 4.0). Ein Programm in Python gibt ihm ein Skelett mit Gelenken, berechnet die Bewegung der Muskeln in 61 Positionen und zeichnet jede Übung in Blender.',
+          },
+          {
+            title: 'Funktioniert ohne Netz',
+            body: 'Die App, der Plan und alle Figuren liegen auf dem Handy, also läuft ein Training im Keller wie jedes andere. Die App lässt sich zum Startbildschirm hinzufügen und öffnet sich wie jede andere.',
+          },
+          {
+            title: 'Supersätze und Dropsätze',
+            body: 'Ein Supersatz läuft Runde für Runde, mit einer Pause nach jeder Runde. Für einen Dropsatz schlägt die App etwa ein Fünftel weniger Gewicht vor, und es geht ohne Pause weiter.',
+          },
+          {
+            title: 'Statistik und Körper',
+            body: 'Sätze pro Muskel am Körper gezeigt, Rekorde und das geschätzte Maximum für eine Wiederholung, das Körpergewicht im Wochenschnitt und der Tag, an dem das Ziel erreicht ist.',
+          },
+          {
+            title: 'Freunde',
+            body: 'Freunde sehen gegenseitig Pläne, Trainings und Rekorde, aber nie Körpergewicht, Maße oder Notizen. Nachrichten kommen sofort an, und bei geschlossener App als Mitteilung.',
+          },
+        ],
+
+        dataset: [],
+
+        results: {
+          columns: [],
+          rows: [],
+          notes: [],
+        },
+
+        takeaway: [
+          'Alles beruht auf einer Regel: Nichts wartet auf das Netz. Ein Satz wird zuerst auf dem Handy gesichert und danach an den Server geschickt. So antwortet die App sofort, auch in einem Studio, in dem der Empfang kommt und geht.',
+          'Gym ist ein ganzes Produkt von einer Person. Ich habe die Bildschirme und die Trainingsregeln entworfen, die App und die API geschrieben und das Programm gebaut, das jede Übung zeichnet. Trainingslogik, Konten und Synchronisierung sind durch automatische Tests abgedeckt.',
+        ],
+
+        reels: [
+          {
+            title: 'Ein Training',
+            body: 'Den fälligen Tag starten, die Sätze abhaken und das vorgeschlagene Gewicht übernehmen.',
+          },
+          {
+            title: 'Die Figur',
+            body: 'Anhalten oder mit dem Daumen bewegen und sehen, welcher Muskel arbeitet.',
+          },
+          {
+            title: 'Fortschritt',
+            body: 'Die Woche am Körper gezeigt, die Übungen hinter jedem Muskel, Gewicht, Schritte und Maße.',
+          },
+        ],
+        screens: [
+          {
+            title: 'Die Startseite',
+            body: 'Die Figur wechselt mit der Übung, und die Seite gibt es auf Englisch und auf Serbisch.',
+          },
+          {
+            title: 'Eine Übung',
+            body: 'Die Bewegung, die trainierten Muskeln, die Tage im Plan und der Verlauf.',
+          },
+          {
+            title: 'Der Plan',
+            body: 'Die Trainingstage mit ihren Übungen und die Sätze pro Woche für jeden Muskel.',
+          },
+          {
+            title: 'Der Körper',
+            body: 'Das Gewicht nach Wochen und der Weg zum Ziel, Schritte und Maße.',
           },
         ],
       },
